@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>복된 소식 보내기</title>
 <meta name="claude:search" content="기독교 메시지를 골라 카카오톡이나 문자로 보내는 휴대폰 앱 시험판입니다. 복음, 위로, 기도, 성경 말씀, 찬양, 축복 메시지를 카테고리별로 보고 고친 뒤 받는 사람을 골라 보냅니다. 날마다 바뀌는 오늘의 메시지, 같은 주제의 다른 메시지 보기, 성탄절·새해·부활절·추수감사절 같은 다가오는 절기 메시지가 있고, 받는 사람 목록과 보낸 기록, 직접 쓴 메시지 저장, 유튜브 채널 연결과 직접 만든 찬양 영상 넣기 기능도 있습니다. 윗사람·친구·아랫사람 중 받는 사람을 고르면 메시지 말투가 존댓말이나 반말로 바뀝니다. 계절마다 색과 머리 그림이 바뀌어, 겨울에는 파란 하늘에 눈이 내리고 눈사람과 전나무가 있는 모바일 앱 모양입니다.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#7a1f3d">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="복된 소식">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -925,5 +930,6 @@ drawSel();drawAud();cats();list();drawPeople();drawLog();drawToday();drawCh();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#pName,#pPhone,#qPhone,#mTitle,#mUrl,#mDesc').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script>try{if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}</script>
 </body>
 </html>
