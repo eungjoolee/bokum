@@ -61,6 +61,12 @@ body[data-s=autumn]{--hd:linear-gradient(180deg,#8f3a1a,#cf7a35);--wine:#a4461f;
 <style>
 .view{display:none;padding:14px 16px}.view.on{display:block}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
+.cw{position:relative}
+.cw .ca{position:absolute;top:4px;bottom:12px;width:44px;min-height:0;padding:0;border:0;border-radius:0;display:none;align-items:center;font-size:18px;color:var(--wine);cursor:pointer;z-index:2}
+.cw .ca.on{display:flex}
+.cw .ca.l{left:0;justify-content:flex-start;padding-left:4px;background:linear-gradient(90deg,var(--bg) 55%,transparent)}
+.cw .ca.r{right:0;justify-content:flex-end;padding-right:4px;background:linear-gradient(270deg,var(--bg) 55%,transparent)}
+
 .chips button{flex:none;padding:0 16px;background:var(--card);border:1px solid var(--line);font-weight:500}
 .chips button[aria-pressed=true]{background:var(--wine);color:#fff;border-color:var(--wine)}
 .msg{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;width:100%;text-align:left;display:block}
@@ -1136,6 +1142,24 @@ $('aud').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;aud=b.dat
 $('sMsgs').onclick=e=>{const b=e.target.closest('[data-i]');if(b)open(all()[+b.dataset.i])};
 $('sAll').onclick=()=>{cat='절기';cats();list();$('cats').scrollIntoView({behavior:'smooth'})};
 drawSel();drawAud();cats();list();drawPeople();drawLog();drawToday();drawCh();
+
+// 좌우 화살표: 옆으로 더 있는 칩 줄에 ◀ ▶ 표시
+(function(){
+ function upd(c){const w=c.parentNode;if(!w||!w.classList.contains('cw'))return;
+  const max=c.scrollWidth-c.clientWidth-2;
+  w.querySelector('.ca.l').classList.toggle('on',c.scrollLeft>2);
+  w.querySelector('.ca.r').classList.toggle('on',c.scrollLeft<max);}
+ function wrap(c){if(c.parentNode.classList.contains('cw'))return upd(c);
+  const w=document.createElement('div');w.className='cw';c.parentNode.insertBefore(w,c);w.appendChild(c);
+  [['l','◀',-1],['r','▶',1]].forEach(([k,t,d])=>{const b=document.createElement('button');b.type='button';b.className='ca '+k;b.textContent=t;b.setAttribute('aria-label',d<0?'왼쪽으로':'오른쪽으로');
+   b.onclick=()=>c.scrollBy({left:d*c.clientWidth*0.7,behavior:'smooth'});w.appendChild(b)});
+  c.addEventListener('scroll',()=>upd(c),{passive:true});upd(c);}
+ function scan(){document.querySelectorAll('.chips').forEach(wrap)}
+ new MutationObserver(()=>requestAnimationFrame(scan)).observe(document.body,{childList:true,subtree:true});
+ addEventListener('resize',()=>document.querySelectorAll('.chips').forEach(upd));
+ scan();setTimeout(scan,300);
+})();
+
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#pName,#pPhone,#qPhone,#mTitle,#mUrl,#mDesc').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
