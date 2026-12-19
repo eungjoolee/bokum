@@ -180,13 +180,13 @@ h2{font:700 22px/1.2 "Noto Serif KR",serif;margin:6px 0 12px}
         <a class="go bgo" id="bgOpen" href="#" target="_blank" rel="noopener" hidden>블로그 열기</a>
       </div>
       <label id="bgOnL" hidden><input type="checkbox" id="bgOn"> 보내는 메시지 끝에 블로그 소개 붙이기</label>
-      <button class="edit" id="bgEdit">블로그가 있으면 넣기</button>
+      <button class="edit" id="bgEdit">내 블로그가 있으면 바꾸기</button>
       <form id="bgForm" hidden>
-        <p class="chhelp">블로그 이름과 주소를 넣으면, 메시지 끝에 내 블로그도 함께 소개돼요.</p>
+        <p class="chhelp">내 블로그가 있으면 블로그 이름과 주소를 넣어 주세요. 메시지 끝에 내 블로그가 소개돼요.</p>
         <input id="bgName" placeholder="블로그 이름 (예: 말씀 묵상 일기)" autocomplete="off">
         <input id="bgUrl" placeholder="블로그 주소 (예: https://blog.naver.com/...)" inputmode="url" autocomplete="off">
         <button class="primary">저장</button>
-        <button type="button" class="ghost" id="bgDel" hidden>블로그 지우기</button>
+        <button type="button" class="ghost" id="bgDel" hidden>처음 블로그(Bible 안으로 여행)로 되돌리기</button>
       </form>
     </div>
   </div>
@@ -1135,8 +1135,12 @@ const chNm=()=>isDef()?DEFNM:(chName||'내 채널');
 const chLink=()=>isDef()?DEFCH:chUrl;
 const CHT={get u(){return '성경 이야기가 더 궁금하시면 유튜브 "'+chNm()+'" 채널에 놀러 오세요!'},get f(){return '성경 이야기 더 궁금하면 유튜브 "'+chNm()+'" 채널에 놀러 와!'},get d(){return '성경 이야기가 더 궁금하면 유튜브 "'+chNm()+'" 채널에 놀러 오렴!'}};
 const chText=()=>'\n\n📺 '+CHT[aud]+'\n'+chLink();
-const BGT={get u(){return '제 블로그 "'+bgName+'"에도 놀러 오세요!'},get f(){return '내 블로그 "'+bgName+'"에도 놀러 와!'},get d(){return '내 블로그 "'+bgName+'"에도 놀러 오렴!'}};
-const bgText=()=>bgUrl&&bgOn?'\n\n📝 '+BGT[aud]+'\n'+bgUrl:'';
+const DEFBG='https://blog.naver.com/dsmlight',DEFBGN='Bible 안으로 여행';
+const bgDef=()=>!bgUrl||bgUrl.replace(/\/+$/,'')===DEFBG;
+const bgNm=()=>bgDef()?DEFBGN:(bgName||'내 블로그');
+const bgLink=()=>bgDef()?DEFBG:bgUrl;
+const BGT={get u(){return '블로그 "'+bgNm()+'"에도 놀러 오세요!'},get f(){return '블로그 "'+bgNm()+'"에도 놀러 와!'},get d(){return '블로그 "'+bgNm()+'"에도 놀러 오렴!'}};
+const bgText=()=>bgOn?'\n\n📝 '+BGT[aud]+'\n'+bgLink():'';
 function drawCh(){const d=isDef();$('chNm').textContent=chNm();$('chOpen').href=chLink();$('chPl').hidden=!d;$('chState').textContent=d?'채널 주소가 연결돼 있어요':'내 채널이 연결돼 있어요';$('chOn').checked=chOn;$('chEdit').textContent=d?'내 채널이 있으면 바꾸기':'내 채널 바꾸기';$('chName').value=d?'':chName;$('chUrl').value=d?'':chUrl;$('chReset').hidden=d}
 const fill=t=>t.replace(/\{이름\}님?,?\s*/g,'');
 const fullText=()=>$('editor').value+(cur&&cur.l?'\n\n▶ 들어 보기: '+cur.l:'')+(chOn?chText():'')+bgText();
@@ -1157,7 +1161,7 @@ function list(){
 function open(m){
   cur=m;$('vTitle').textContent=m.t;$('vCat').textContent=m.c+' · '+m.s;$('editor').value=getX(m);$('vTip').hidden=!m.tip;$('vTip').textContent=m.tip?'💡 이렇게 전해 보세요: '+m.tip:'';
   $('vLink').innerHTML=m.l?`찬양 링크: <a href="${esc(m.l)}" target="_blank" rel="noopener">유튜브에서 찾기</a> (메시지 끝에 함께 붙어요)`:'';
-  $('vMore').hidden=pool(m).length<2;$('vDel').hidden=!m.del;$('vDel').dataset.sure='';$('vDel').textContent='지우기';{const w=[chOn&&'채널',bgUrl&&bgOn&&'블로그'].filter(Boolean);$('vChTip').hidden=!w.length;$('vChTip').textContent='보낼 때 끝에 '+w.join('과 ')+' 소개가 함께 붙어요.'}
+  $('vMore').hidden=pool(m).length<2;$('vDel').hidden=!m.del;$('vDel').dataset.sure='';$('vDel').textContent='지우기';{const w=[chOn&&'채널',bgOn&&'블로그'].filter(Boolean);$('vChTip').hidden=!w.length;$('vChTip').textContent='보낼 때 끝에 '+w.join('과 ')+' 소개가 함께 붙어요.'}
   $('sView').classList.add('on');
 }
 const pool=m=>m.song?SONGS.map((_,i)=>songMsg(i)):m.c==='오늘'?gen['말씀']:m.c==='내 메시지'?[]:all().filter(x=>x.c===m.c&&(x.sub||0)===(m.sub||0)&&(!m.tp||x.tp===m.tp)).filter(seen);
@@ -1194,14 +1198,15 @@ $('chForm').onsubmit=e=>{e.preventDefault();const u=$('chUrl').value.trim(),n=$(
  if(!/^https?:\/\//.test(u)){toast('주소는 https:// 로 시작해야 해요.');return}
  if(!n){toast('채널 이름도 넣어 주세요.');return}
  chUrl=u;chName=n;save('bs_ch',chUrl);save('bs_chname',chName);$('chForm').hidden=true;drawCh();toast('내 채널을 저장했어요.')};
-function drawBg(){const h=!!bgUrl;$('bgNm').textContent=h?bgName:'내 블로그';$('bgState').textContent=h?'블로그가 연결돼 있어요':'블로그가 있으면 함께 알릴 수 있어요';$('bgOpen').hidden=!h;if(h)$('bgOpen').href=bgUrl;$('bgOnL').hidden=!h;$('bgOn').checked=bgOn;$('bgEdit').textContent=h?'블로그 바꾸기':'블로그가 있으면 넣기';$('bgName').value=bgName;$('bgUrl').value=bgUrl;$('bgDel').hidden=!h}
+function drawBg(){const d=bgDef();$('bgNm').textContent=bgNm();$('bgState').textContent=d?'블로그가 연결돼 있어요':'내 블로그가 연결돼 있어요';$('bgOpen').hidden=false;$('bgOpen').href=bgLink();$('bgOnL').hidden=false;$('bgOn').checked=bgOn;$('bgEdit').textContent=d?'내 블로그가 있으면 바꾸기':'내 블로그 바꾸기';$('bgName').value=d?'':bgName;$('bgUrl').value=d?'':bgUrl;$('bgDel').hidden=d}
 $('bgEdit').onclick=()=>{$('bgForm').hidden=!$('bgForm').hidden};
 $('bgOn').onchange=()=>{bgOn=$('bgOn').checked;save('bs_bgon',bgOn)};
 $('bgForm').onsubmit=e=>{e.preventDefault();const u=$('bgUrl').value.trim(),n=$('bgName').value.trim();
+ if(!u&&!n){$('bgDel').onclick();return}
  if(!/^https?:\/\//.test(u)){toast('주소는 https:// 로 시작해야 해요.');return}
  if(!n){toast('블로그 이름도 넣어 주세요.');return}
  bgUrl=u;bgName=n;bgOn=true;save('bs_bg',bgUrl);save('bs_bgname',bgName);save('bs_bgon',true);$('bgForm').hidden=true;drawBg();toast('내 블로그를 저장했어요.')};
-$('bgDel').onclick=()=>{bgUrl='';bgName='';save('bs_bg','');save('bs_bgname','');$('bgForm').hidden=true;drawBg();toast('블로그를 지웠어요.')};
+$('bgDel').onclick=()=>{bgUrl='';bgName='';save('bs_bg','');save('bs_bgname','');$('bgForm').hidden=true;drawBg();toast('처음 블로그로 되돌렸어요.')};
 $('chReset').onclick=()=>{chUrl=DEFCH;chName='';save('bs_ch',chUrl);save('bs_chname','');$('chForm').hidden=true;drawCh();toast('처음 채널로 되돌렸어요.')};
 $('list').oninput=e=>{if(e.target.id!=='mSearch')return;const q=e.target.value.trim();document.querySelectorAll('#list .msg').forEach(b=>b.hidden=!!q&&!b.dataset.q.includes(q))};
 $('newMedia').onclick=()=>{$('mForm').hidden=!$('mForm').hidden};
