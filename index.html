@@ -116,7 +116,7 @@ h2{font:700 22px/1.2 "Noto Serif KR",serif;margin:6px 0 12px}
     <p id="tText"></p>
     <button class="primary" id="tOpen">열어서 보내기</button>
   </div>
-  <div class="season" id="season">
+  <div class="season" id="season" hidden>
     <div class="top"><span>다가오는 절기 · <b id="sName"></b></span><span class="when" id="sWhen"></span></div>
     <div class="ss" id="sMsgs"></div>
     <button class="more" id="sAll">절기 메시지 모두 보기</button>
@@ -249,6 +249,44 @@ form.add .primary{grid-column:1/-1}
 .wlk{display:flex;gap:8px;flex-wrap:wrap}
 .wlk a{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;background:#03c75a;color:#fff;font-weight:700;text-decoration:none}
 .wgrp{margin:18px 0 6px;font-weight:700;color:var(--ink)}
+.cal{background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 4px 18px rgb(0 0 0/.07);border:1px solid var(--line)}
+.calh{display:flex;align-items:center;gap:8px;padding:14px 10px;background:linear-gradient(135deg,var(--wine),color-mix(in srgb,var(--wine) 65%,#000));color:#fff}
+.calt{flex:1;text-align:center;display:flex;flex-direction:column;line-height:1.3}
+.calt b{font:700 22px/1.3 "Noto Serif KR",serif}
+.calt span{font-size:13px;opacity:.85}
+.calnav{background:rgb(255 255 255/.18);border:0;color:#fff;width:44px;min-height:44px;border-radius:12px;padding:0;font-size:16px}
+.calw{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:13px;font-weight:700;color:var(--soft);padding:10px 6px 4px}
+.calw .sun{color:#d33}.calw .sat{color:#2f6fd0}
+.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;padding:2px 6px 8px}
+.cd{position:relative;min-height:54px;border:0;background:none;border-radius:12px;padding:5px 2px 4px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:16px;color:var(--ink)}
+.cd.out{opacity:.3}
+.cd.sun,.cd.hol{color:#d33}.cd.sat{color:#2f6fd0}
+.cd .n{width:30px;height:30px;line-height:30px;border-radius:50%;font-weight:600}
+.cd.today .n{box-shadow:inset 0 0 0 2px var(--gold)}
+.cd.sel{background:var(--wine2)}
+.cd.sel .n{background:var(--wine);color:#fff}
+.cd .fl{font-size:10px;line-height:1.1;color:var(--gold);font-weight:700;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.cd .dot{position:absolute;top:5px;right:6px}
+i.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--hi);vertical-align:middle}
+i.fe{display:inline-block;width:12px;height:4px;border-radius:2px;background:var(--gold);vertical-align:middle}
+.calf{display:flex;justify-content:space-between;align-items:center;padding:6px 12px 12px;font-size:12px;color:var(--soft);gap:8px}
+.calf button{min-height:36px;padding:0 14px;font-size:14px}
+.memo{margin-top:16px;background:var(--card);border-radius:20px;border:1px solid var(--line);padding:14px 16px;box-shadow:0 4px 18px rgb(0 0 0/.05)}
+.memoh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.memoh b{font:700 19px/1.3 "Noto Serif KR",serif}
+.mfe{font-size:12px;font-weight:700;color:#fff;background:var(--gold);border-radius:999px;padding:2px 10px}
+.msaved{margin-left:auto;font-size:12px;color:var(--soft)}
+.mpaper{border-radius:14px;background:light-dark(#fffdf6,#2a2024);border:1px solid light-dark(#efe4cc,#3d2f34);padding:6px 0;overflow:hidden}
+.mpaper textarea{display:block;width:100%;min-height:200px;border:0;border-radius:0;resize:vertical;padding:0 14px;margin:0;font-size:16px;line-height:32px;outline:none;box-shadow:none;background:repeating-linear-gradient(to bottom,transparent 0 31px,light-dark(#ecdfc6,#3d2f34) 31px 32px);background-attachment:local}
+.mbtn{display:flex;justify-content:flex-end;margin-top:8px}
+.mbtn button{min-height:38px;font-size:14px;padding:0 14px}
+.mlisth{font-weight:700;margin:20px 0 8px}
+.mi{display:flex;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;min-height:0;align-items:flex-start}
+.mi .md{flex:none;width:46px;text-align:center;border-radius:10px;background:var(--wine2);padding:4px 0;line-height:1.2}
+.mi .md b{display:block;font-size:19px;color:var(--hi)}
+.mi .md small{font-size:11px;color:var(--soft)}
+.mi .mt{flex:1;font-size:15px;line-height:1.5;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+
 .wchips{display:flex;flex-wrap:wrap;gap:8px}
 .wchips button{min-height:40px;padding:6px 14px;font-size:15px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
 .wnone{background:var(--card);border-radius:14px;padding:16px;color:var(--soft);line-height:1.6;margin-bottom:14px}
@@ -276,6 +314,28 @@ form.add .primary{grid-column:1/-1}
   <div id="wlist"></div>
 </section>
 
+<section class="view" id="v-memo">
+  <h2>달력 메모장</h2>
+  <div class="cal">
+    <div class="calh">
+      <button type="button" class="calnav" id="cPrev" aria-label="이전 달">◀</button>
+      <div class="calt"><b id="cTitle"></b><span id="cSub"></span></div>
+      <button type="button" class="calnav" id="cNext" aria-label="다음 달">▶</button>
+    </div>
+    <div class="calw"><span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span></div>
+    <div class="calg" id="cGrid"></div>
+    <div class="calf"><button type="button" class="ghost" id="cToday">오늘로</button><span><i class="dot"></i> 메모 있음 · <i class="fe"></i> 절기</span></div>
+  </div>
+  <div class="memo">
+    <div class="memoh"><b id="mDate"></b><span class="mfe" id="mFeast" hidden></span><span class="msaved" id="mSaved"></span></div>
+    <div class="mpaper"><textarea id="mText" placeholder="기도 제목, 심방, 모임 약속, 감사한 일을 적어 보세요.&#10;적으면 바로 저장돼요."></textarea></div>
+    <div class="mbtn"><button type="button" class="ghost" id="mDel">이 날 메모 지우기</button></div>
+  </div>
+  <div class="mlisth" id="mListH"></div>
+  <div id="mList"></div>
+  <p class="wsrc">메모는 이 휴대폰에만 저장돼요. 다른 사람은 볼 수 없어요.</p>
+</section>
+
 <section class="view" id="v-log">
   <h2>보낸 기록</h2>
   <div id="log"></div>
@@ -292,6 +352,7 @@ nav svg{display:block;margin:0 auto 2px;width:22px;height:22px}
   <button data-v="msgs" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/></svg>메시지</button>
   <button data-v="people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg>받는 사람</button>
   <button data-v="words"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M11 7v6M8 10h6"/></svg>성경 단어</button>
+  <button data-v="memo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15h5"/></svg>메모</button>
   <button data-v="log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>보낸 기록</button>
 </div></nav>
 
@@ -1677,6 +1738,43 @@ $('wq').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('wgo').onclick()}
 $('wq').oninput=()=>{wCur=null;drawW()};
 $('wlist').onclick=e=>{const b=e.target.closest('[data-wi]');if(!b)return;wCur=WD[+b.dataset.wi];$('wq').value=wCur.w;drawW(true);$('v-words').scrollIntoView({behavior:'smooth'})};
 drawWList();drawW();
+
+
+// 달력 메모장
+let memo=load('bs_memo',{}),cY=t0.getFullYear(),cM=t0.getMonth(),cSel=new Date(t0);
+const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const WK='일월화수목금토';
+const FCACHE={};
+function feasts(y){if(FCACHE[y])return FCACHE[y];const F={},put=(d,n,h)=>{F[dk(d)]={n,h}};
+ const e=easter(y);put(new Date(y,0,1),'신정',1);put(addD(e,-7),'종려주일');put(addD(e,-2),'성금요일');put(e,'부활절');put(addD(e,49),'성령강림절');
+ const j1=new Date(y,6,1);put(addD(j1,(7-j1.getDay())%7),'맥추감사절');
+ const n1=new Date(y,10,1);put(addD(n1,(7-n1.getDay())%7+14),'추수감사절');
+ put(new Date(y,11,25),'성탄절',1);put(new Date(y,11,24),'성탄 전야');put(new Date(y,11,31),'송구영신');
+ if(LUNAR[y]){const[a,b]=LUNAR[y],sd=new Date(y,a[0],a[1]),cd=new Date(y,b[0],b[1]);
+  put(addD(sd,-1),'설 연휴',1);put(sd,'설날',1);put(addD(sd,1),'설 연휴',1);put(addD(cd,-1),'추석 연휴',1);put(cd,'추석',1);put(addD(cd,1),'추석 연휴',1)}
+ return FCACHE[y]=F}
+const feastOf=d=>feasts(d.getFullYear())[dk(d)];
+function drawCal(){const f=new Date(cY,cM,1),st=addD(f,-f.getDay());let h='';
+ for(let i=0;i<42;i++){const d=addD(st,i);if(i>=35&&d.getMonth()!==cM)break;const fe=feastOf(d),k=dk(d);
+  const cls=['cd',d.getMonth()!==cM?'out':'',d.getDay()===0?'sun':d.getDay()===6?'sat':'',fe&&fe.h?'hol':'',k===dk(t0)?'today':'',k===dk(cSel)?'sel':''].filter(Boolean).join(' ');
+  h+='<button type="button" class="'+cls+'" data-d="'+k+'"><span class="n">'+d.getDate()+'</span>'+(fe?'<span class="fl">'+esc(fe.n)+'</span>':'')+(memo[k]?'<i class="dot"></i>':'')+'</button>'}
+ $('cGrid').innerHTML=h;$('cTitle').textContent=cY+'년 '+(cM+1)+'월';
+ const n=Object.keys(memo).filter(k=>k.startsWith(cY+'-'+String(cM+1).padStart(2,'0'))).length;
+ $('cSub').textContent=n?'이번 달 메모 '+n+'개':'날짜를 눌러 메모를 적어 보세요';drawMemoList()}
+function drawMemo(){const fe=feastOf(cSel);$('mDate').textContent=(cSel.getMonth()+1)+'월 '+cSel.getDate()+'일 ('+WK[cSel.getDay()]+')'+(dk(cSel)===dk(t0)?' · 오늘':'');
+ $('mFeast').hidden=!fe;if(fe)$('mFeast').textContent=fe.n;$('mText').value=memo[dk(cSel)]||'';$('mSaved').textContent='';$('mDel').hidden=!memo[dk(cSel)]}
+function drawMemoList(){const pre=cY+'-'+String(cM+1).padStart(2,'0'),ks=Object.keys(memo).filter(k=>k.startsWith(pre)).sort();
+ $('mListH').textContent=ks.length?'📒 '+(cM+1)+'월 메모 모아 보기':'';
+ $('mList').innerHTML=ks.map(k=>{const d=new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8));return '<button type="button" class="mi" data-d="'+k+'"><span class="md"><b>'+d.getDate()+'</b><small>'+WK[d.getDay()]+'요일</small></span><span class="mt">'+esc(memo[k])+'</span></button>'}).join('')}
+function pickDay(k){cSel=new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8));if(cSel.getMonth()!==cM||cSel.getFullYear()!==cY){cY=cSel.getFullYear();cM=cSel.getMonth()}drawCal();drawMemo()}
+$('cGrid').onclick=e=>{const b=e.target.closest('[data-d]');if(b)pickDay(b.dataset.d)};
+$('mList').onclick=e=>{const b=e.target.closest('[data-d]');if(b){pickDay(b.dataset.d);$('v-memo').scrollIntoView({behavior:'smooth'})}};
+$('cPrev').onclick=()=>{cM--;if(cM<0){cM=11;cY--}drawCal()};
+$('cNext').onclick=()=>{cM++;if(cM>11){cM=0;cY++}drawCal()};
+$('cToday').onclick=()=>pickDay(dk(t0));
+let mT=0;$('mText').oninput=()=>{clearTimeout(mT);$('mSaved').textContent='적는 중…';mT=setTimeout(()=>{const k=dk(cSel),v=$('mText').value;if(v.trim())memo[k]=v;else delete memo[k];save('bs_memo',memo);$('mSaved').textContent='✓ 저장됨';$('mDel').hidden=!memo[k];drawCal()},500)};
+$('mDel').onclick=()=>{if(!confirm('이 날 메모를 지울까요?'))return;delete memo[dk(cSel)];save('bs_memo',memo);drawCal();drawMemo();toast('메모를 지웠어요.')};
+drawCal();drawMemo();
 
 }
 </script>
