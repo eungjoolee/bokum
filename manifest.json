@@ -1,6 +1,6 @@
 {
-  "name": "복된 소식 보내기",
-  "short_name": "복된 소식",
+  "name": "복음톡",
+  "short_name": "복음톡",
   "description": "말씀과 위로, 축복 메시지를 골라 카카오톡과 문자로 보내는 앱",
   "lang": "ko",
   "start_url": "./",
