@@ -265,6 +265,7 @@ form.add .primary{grid-column:1/-1}
 .ce .nm{display:block;font:700 18px/1.35 "Noto Serif KR",serif;color:var(--ink)}
 .ce .sb{display:block;font-size:13px;color:var(--soft)}
 .ce .dt{padding:0 14px 12px;border-top:1px solid var(--line)}
+.ce .cnt{margin:10px 0 2px;font-size:13px;color:var(--soft);background:var(--bg);border-radius:10px;padding:8px 10px;line-height:1.55}
 .ce .ev{padding:8px 0;border-bottom:1px dashed var(--line)}
 .ce .ev:last-of-type{border-bottom:0}
 .ce .ey{display:block;font-size:12px;color:var(--gold);font-weight:700}
@@ -1957,9 +1958,36 @@ const CHRON=[
  ['AD 70','예루살렘 성전이 무너짐','눅 21:6'],
  ['AD 95년경','요한이 밧모 섬에서 계시록을 기록함','계 1:9']],
  pp:['베드로','스데반','바울','바나바','실라','디모데','누가','요한']},
-{g:3,y:'지금과 앞으로 올 일',n:'은혜의 시대와 영원',s:'요한계시록 19~22장',ev:[
- ['지금','은혜의 시대, 지금이 구원의 날','고후 6:2'],
+{g:3,y:'지금',n:'은혜의 시대',s:'교회 시대 · 지금 우리가 사는 때',ev:[
+ ['지금','지금이 구원의 날','고후 6:2'],
+ ['','누구든지 주의 이름을 부르면 구원받음','롬 10:13'],
+ ['','왕국의 복음이 온 세상에 전해짐','마 24:14']],
+ pp:[]},
+{g:3,y:'앞으로 올 일',n:'교회의 휴거',s:'데살로니가전서 4장, 고린도전서 15장',nt:'앞으로 올 일의 순서는 성경을 해석하는 방법에 따라 견해가 나뉘어요. 여기에는 많은 성경 교사들이 믿는 순서(7년 환난 전 휴거)를 따랐어요.',ev:[
+ ['','주님께서 하늘로부터 내려오심','살전 4:16'],
+ ['','그리스도 안에서 죽은 자들이 먼저 일어남','살전 4:16'],
+ ['','살아 있는 성도들이 순식간에 변화됨','고전 15:51-52'],
+ ['','구름들 속으로 채여 올라가 공중에서 주를 만남','살전 4:17'],
+ ['','믿는 자들은 진노에 이르도록 정하지 않으심','살전 5:9'],
+ ['','그리스도의 심판석, 믿는 자들의 상급','고후 5:10'],
+ ['','어린양의 혼인 만찬','계 19:9']],
+ pp:[]},
+{g:3,y:'7년',n:'7년 환난',s:'다니엘서 9장, 요한계시록 6~19장',nt:'다니엘서의 한 이레(7년)를 많은 성경 교사들이 이 시기로 봐요. 특정 인물을 적그리스도로 지목하지 않아요.',ev:[
+ ['','한 이레(7년) 동안의 언약과 그 한중간의 일','단 9:27'],
+ ['','죄의 사람, 멸망의 아들이 드러남','살후 2:3-4'],
+ ['','봉인 심판','계 6:1'],
+ ['','나팔 심판','계 8:2'],
+ ['','두 증인이 천이백육십 일 동안 대언함','계 11:3'],
+ ['','짐승의 표를 받게 함','계 13:16-17'],
+ ['후반 3년 반','큰 환난','마 24:21'],
+ ['','진노의 병 심판','계 16:1'],
+ ['','아마겟돈에 모임','계 16:16']],
+ pp:[]},
+{g:3,y:'영원',n:'주님의 다시 오심과 영원',s:'요한계시록 19~22장',ev:[
  ['','주 예수님께서 다시 오심','계 19:11'],
+ ['','올리브 산 위에 서심','슥 14:4'],
+ ['','짐승과 거짓 대언자가 불 호수에 던져짐','계 19:20'],
+ ['','사탄이 천 년 동안 결박됨','계 20:2-3'],
  ['','천 년 동안 다스리심','계 20:4'],
  ['','크고 흰 왕좌 심판','계 20:12'],
  ['','불 호수, 둘째 사망','계 20:14'],
@@ -1981,7 +2009,7 @@ async function showVerse(btn,host){const ex=host.querySelector('.vt');if(ex&&ex.
 function btab(k){['dict','chron','map'].forEach(x=>{$('bt-'+x).hidden=x!==k;document.querySelector('[data-bt="'+x+'"]').setAttribute('aria-pressed',x===k)});if(k==='map'&&!$('mapBox').innerHTML)drawMap(MAPS[0].id)}
 document.querySelector('.btabs').onclick=e=>{const b=e.target.closest('[data-bt]');if(b)btab(b.dataset.bt)};
 function drawChron(){const wn=new Set(WD.map(m=>m.w));
- $('chronL').innerHTML=CHRON.map((c,i)=>'<div class="ce g'+c.g+'"><div class="rail"><i></i>'+(i<CHRON.length-1?'<b></b>':'')+'</div><div class="box"><button type="button" class="hd" data-ci="'+i+'" aria-expanded="'+(i===0)+'"><span class="yr">'+esc(c.y)+'</span><span class="nm">'+esc(c.n)+'</span><span class="sb">'+esc(c.s)+' · 사건 '+c.ev.length+'개</span></button><div class="dt"'+(i?' hidden':'')+'>'+
+ $('chronL').innerHTML=CHRON.map((c,i)=>'<div class="ce g'+c.g+'"><div class="rail"><i></i>'+(i<CHRON.length-1?'<b></b>':'')+'</div><div class="box"><button type="button" class="hd" data-ci="'+i+'" aria-expanded="'+(i===0)+'"><span class="yr">'+esc(c.y)+'</span><span class="nm">'+esc(c.n)+'</span><span class="sb">'+esc(c.s)+' · 사건 '+c.ev.length+'개</span></button><div class="dt"'+(i?' hidden':'')+'>'+(c.nt?'<p class="cnt">'+esc(c.nt)+'</p>':'')+
   c.ev.map(e=>'<div class="ev">'+(e[0]?'<span class="ey">'+esc(e[0])+'</span>':'')+'<span class="et">'+esc(e[1])+'</span><button type="button" class="er" data-r="'+e[2]+'">'+esc(e[2])+'</button></div>').join('')+
   (c.pp.length?'<div class="pp">'+c.pp.map(p=>wn.has(p)?'<button type="button" data-w="'+esc(p)+'">'+esc(p)+' ›</button>':'<span>'+esc(p)+'</span>').join('')+'</div>':'')+'</div></div></div>').join('')}
 $('chronL').onclick=e=>{const h=e.target.closest('[data-ci]');if(h){const d=h.nextElementSibling;d.hidden=!d.hidden;h.setAttribute('aria-expanded',!d.hidden);return}
