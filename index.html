@@ -1440,9 +1440,9 @@ drawSel();drawAud();cats();list();drawPeople();drawLog();drawToday();drawCh();dr
   [['l','◀',-1],['r','▶',1]].forEach(([k,t,d])=>{const b=document.createElement('button');b.type='button';b.className='ca '+k;b.textContent=t;b.setAttribute('aria-label',d<0?'왼쪽으로':'오른쪽으로');
    b.onclick=()=>c.scrollBy({left:d*c.clientWidth*0.7,behavior:'smooth'});w.appendChild(b)});
   c.addEventListener('scroll',()=>upd(c),{passive:true});upd(c);}
- function scan(){document.querySelectorAll('.chips').forEach(wrap)}
+ function scan(){document.querySelectorAll('.chips,.mchips').forEach(wrap)}
  new MutationObserver(()=>requestAnimationFrame(scan)).observe(document.body,{childList:true,subtree:true});
- addEventListener('resize',()=>document.querySelectorAll('.chips').forEach(upd));
+ addEventListener('resize',()=>document.querySelectorAll('.chips,.mchips').forEach(upd));
  scan();setTimeout(scan,300);
 })();
 
