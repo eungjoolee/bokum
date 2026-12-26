@@ -249,10 +249,37 @@ form.add .primary{grid-column:1/-1}
 .wlk{display:flex;gap:8px;flex-wrap:wrap}
 .wlk a{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;background:#03c75a;color:#fff;font-weight:700;text-decoration:none}
 .wgrp{margin:18px 0 6px;font-weight:700;color:var(--ink)}
-.btabs{display:flex;gap:6px;background:var(--wine2);padding:5px;border-radius:14px;margin-bottom:14px}
+.btabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:var(--wine2);padding:5px;border-radius:14px;margin-bottom:14px}
 .btabs button{flex:1;min-height:42px;border:0;border-radius:10px;background:none;font-size:15px;font-weight:600;color:var(--soft);padding:0 4px}
 .btabs button[aria-pressed=true]{background:var(--card);color:var(--hi);box-shadow:0 1px 4px rgb(0 0 0/.1)}
 .wback{min-height:40px;font-size:14px;padding:0 14px;margin:0 0 10px}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:10px}
+.tsvg{display:block;width:100%;height:auto}
+.tsvg [data-tb]{cursor:pointer}
+.tsvg .tcap{font-size:10px;fill:#7a6440}
+.tsvg .tin{font-size:10px;font-weight:700;fill:#5a3e08}
+.tsvg .tlb{font-size:11px;font-weight:700;fill:#5a3e08}
+.tsvg .tn circle{fill:#7a1f3d;stroke:#fff;stroke-width:1.5}
+.tsvg .tn text{fill:#fff;font-size:10px;font-weight:700;text-anchor:middle}
+.tsvg .tn.on circle{fill:#c98a12;r:11}
+.tinfo{background:var(--card);border:2px solid var(--gold);border-radius:16px;padding:12px 14px;margin-bottom:6px}
+.tinfo p,.xcard p,.fcard p,.acard p{margin:6px 0 0;line-height:1.65;font-size:15px}
+.tih{display:flex;align-items:center;gap:8px}.tih b{font:700 19px/1.3 "Noto Serif KR",serif}
+.tno,.fno{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--wine);color:#fff;font-size:12px;font-weight:700}
+.tj{background:var(--wine2);border-radius:10px;padding:8px 10px}
+.vrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.vrow .er,.tli .er{font-size:12px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:1px 10px;min-height:30px;color:var(--hi);font-weight:600}
+.tinfo .vt,.xcard .vt,.fcard .vt,.acard .vt{margin-top:8px;background:#fffaf0;border-left:4px solid #d4a017;border-radius:0 10px 10px 0;padding:8px 10px;font-size:14px;line-height:1.65;color:#3a2a20}
+.tli{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:6px;min-height:0}
+.tli b{display:block;font-size:15px}.tli small{display:block;font-size:12px;color:var(--soft)}
+.xcard,.fcard,.acard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.xcard small{color:var(--soft);font-size:12px}
+.fh{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.fh b{font:700 19px/1.3 "Noto Serif KR",serif}
+.fbad{font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;margin-left:auto}
+.fbad.done{background:#e1f5ee;color:#085041}.fbad.next{background:#eeedfe;color:#3c3489}.fbad.trad{background:#faeeda;color:#633806}
+.fw{font-weight:600;color:var(--hi)}
+.agrid{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin-top:8px;font-size:14px;background:var(--bg);border-radius:10px;padding:8px 10px}
+.agrid span:nth-child(odd){color:var(--soft);font-weight:700}
 .cnote{font-size:13px;color:var(--soft);background:var(--card);border-radius:12px;padding:10px 12px;line-height:1.55;margin:0 0 10px}
 .clg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--soft);margin:0 0 12px}
 .clg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
@@ -365,7 +392,7 @@ i.fe{display:inline-block;width:12px;height:4px;border-radius:2px;background:var
 </section>
 
 <section class="view" id="v-words">
-  <div class="btabs" role="tablist"><button type="button" data-bt="dict" aria-pressed="true">단어 사전</button><button type="button" data-bt="chron" aria-pressed="false">성경 연대기</button><button type="button" data-bt="map" aria-pressed="false">성경 지도</button></div>
+  <div class="btabs" role="tablist"><button type="button" data-bt="dict" aria-pressed="true">단어 사전</button><button type="button" data-bt="chron" aria-pressed="false">성경 연대기</button><button type="button" data-bt="map" aria-pressed="false">성경 지도</button><button type="button" data-bt="tab" aria-pressed="false">성막</button><button type="button" data-bt="feast" aria-pressed="false">절기</button><button type="button" data-bt="apos" aria-pressed="false">제자들</button></div>
   <div id="bt-dict">
   <h2>성경 단어 사전</h2>
   <p class="wlead">성경의 단어를 찾아보세요. 한글, 한자, 영어로 찾을 수 있어요. 뜻풀이와 원어, 그리고 성경 전체에서 그 단어가 나오는 구절을 보여 드려요.</p>
@@ -389,6 +416,19 @@ i.fe{display:inline-block;width:12px;height:4px;border-radius:2px;background:var
     <h2>성경 지도</h2>
     <div class="mchips" id="mapChips"></div>
     <div id="mapBox"></div>
+  </div>
+  <div id="bt-tab" hidden>
+    <h2>성막</h2>
+    <p class="wlead">하나님께서 모세에게 보여 주신 성막이에요. 성막의 모든 것은 예수님을 미리 보여 주는 그림이에요.</p>
+    <div id="tabBox"></div>
+  </div>
+  <div id="bt-feast" hidden>
+    <h2>이스라엘의 절기</h2>
+    <div id="feastBox"></div>
+  </div>
+  <div id="bt-apos" hidden>
+    <h2>예수님 제자들의 죽음</h2>
+    <div id="aposBox"></div>
   </div>
 </section>
 
@@ -2061,7 +2101,7 @@ const refName=r=>{const i=r.lastIndexOf(' ');const b=BKA.indexOf(r.slice(0,i));r
 async function showVerse(btn,host){const ex=host.querySelector('.vt');if(ex&&ex.dataset.r===btn.dataset.r){ex.remove();return}if(ex)ex.remove();
  const d=document.createElement('div');d.className='vt';d.dataset.r=btn.dataset.r;d.textContent='말씀을 불러오는 중…';host.appendChild(d);
  try{const t=await verseOf(btn.dataset.r);d.textContent=t?'"'+t+'" ('+refName(btn.dataset.r)+')':'본문을 찾지 못했어요.'}catch(e){d.textContent='본문을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'}}
-function btab(k){['dict','chron','map'].forEach(x=>{$('bt-'+x).hidden=x!==k;document.querySelector('[data-bt="'+x+'"]').setAttribute('aria-pressed',x===k)});if(k==='map'&&!$('mapBox').innerHTML)drawMap(MAPS[0].id)}
+function btab(k){['dict','chron','map','tab','feast','apos'].forEach(x=>{$('bt-'+x).hidden=x!==k;document.querySelector('[data-bt="'+x+'"]').setAttribute('aria-pressed',x===k)});if(k==='map'&&!$('mapBox').innerHTML)drawMap(MAPS[0].id);if(k==='tab'&&!$('tabBox').innerHTML)drawTab();if(k==='feast'&&!$('feastBox').innerHTML)drawFeast();if(k==='apos'&&!$('aposBox').innerHTML)drawApos()}
 document.querySelector('.btabs').onclick=e=>{const b=e.target.closest('[data-bt]');if(b)btab(b.dataset.bt)};
 function drawChron(){const wn=new Set(WD.map(m=>m.w));
  $('chronL').innerHTML=CHRON.map((c,i)=>'<div class="ce g'+c.g+'"><div class="rail"><i></i>'+(i<CHRON.length-1?'<b></b>':'')+'</div><div class="box"><button type="button" class="hd" data-ci="'+i+'" aria-expanded="'+(i===0)+'"><span class="yr">'+esc(c.y)+'</span><span class="nm">'+esc(c.n)+'</span><span class="sb">'+esc(c.s)+' · 사건 '+c.ev.length+'개</span></button><div class="dt"'+(i?' hidden':'')+'>'+(c.nt?'<p class="cnt">'+esc(c.nt)+'</p>':'')+
@@ -2095,6 +2135,113 @@ $('mapBox').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('.
 drawChron();
 let wBackTo=null;$('wBack').onclick=()=>{$('wBack').hidden=true;btab('chron');if(wBackTo)wBackTo.scrollIntoView({block:'center'})};
 document.querySelector('.btabs').addEventListener('click',()=>{$('wBack').hidden=true});
+
+// 성막
+const TAB=[
+ {k:'gate',no:1,n:'뜰 문',o:'',d:'성막에 들어가는 문은 동쪽에 하나뿐이었어요. 청색, 자주색, 주홍색 실과 가늘게 꼰 아마 실로 만든 이십 큐빗 너비의 현수막이었어요.',j:'예수님은 내가 문이라고 말씀하셨어요. 하나님께 나아가는 길은 오직 예수님 한 분뿐이에요.',r:['출 27:16','요 10:9']},
+ {k:'court',no:2,n:'뜰',o:'',d:'성막을 둘러싼 마당이에요. 길이 백 큐빗(약 45m), 너비 오십 큐빗(약 22m)이고, 하얀 아마 천 현수막으로 둘러쳤어요.',j:'하얀 아마 천은 하나님의 거룩함을 보여 줘요. 죄인은 스스로 그 안에 들어갈 수 없어요.',r:['출 27:18']},
+ {k:'altar',no:3,n:'제단 (번제단)',o:'개역: 번제단, 놋 제단',d:'뜰 문을 들어서면 가장 먼저 보이는 놋으로 입힌 제단이에요. 가로세로 오 큐빗이고, 여기서 짐승을 잡아 번제 헌물을 드렸어요.',j:'피 흘림이 없이는 죄의 사면도 없어요. 이 제단은 우리 죄들로 인해 십자가에서 피 흘려 죽으신 예수님을 보여 줘요.',r:['출 27:1','히 9:22']},
+ {k:'laver',no:4,n:'물두멍',o:'',d:'제단과 성막 사이에 놓인 놋 대야예요. 제사장들은 성막에 들어가기 전에 여기서 손과 발을 씻었어요.',j:'말씀을 통해 물로 씻음으로 교회를 거룩히 구별하신다는 말씀처럼, 우리를 깨끗하게 하시는 일을 보여 줘요.',r:['출 30:18','엡 5:26']},
+ {k:'holy',no:5,n:'성소',o:'',d:'성막 안의 첫째 방이에요. 길이 이십 큐빗이고, 제사장들만 들어가 날마다 섬겼어요. 보여 주는 빵의 상, 등잔대, 향을 피울 제단이 있었어요.',j:'믿는 사람은 이제 모두 하나님께 나아가는 제사장이 되었어요.',r:['히 9:2']},
+ {k:'table',no:6,n:'보여 주는 빵의 상',o:'개역: 진설병 상',d:'성소 북쪽(그림에서 위쪽)에 있던 금으로 입힌 상이에요. 열두 지파를 뜻하는 빵 열두 개를 항상 하나님 앞에 두었어요.',j:'예수님은 내가 생명의 빵이라고 말씀하셨어요.',r:['출 25:30','요 6:35']},
+ {k:'lamp',no:7,n:'등잔대',o:'개역: 등대, 금 촛대',d:'성소 남쪽(그림에서 아래쪽)에 있던 순금 등잔대예요. 줄기 하나에 가지 여섯이 있어 일곱 등잔이 성소를 밝혔어요.',j:'예수님은 내가 세상의 빛이라고 말씀하셨어요.',r:['출 25:31','요 8:12']},
+ {k:'incense',no:8,n:'향을 피울 제단',o:'개역: 분향단, 금단',d:'휘장 바로 앞에 놓인 금으로 입힌 작은 제단이에요. 아침저녁으로 향을 피웠어요.',j:'향은 성도들의 기도를 보여 줘요. 예수님은 지금도 우리를 위해 간구하고 계세요.',r:['출 30:1','계 8:3']},
+ {k:'veil',no:9,n:'휘장',o:'',d:'성소와 지성소를 나누는 두꺼운 천이에요. 청색, 자주색, 주홍색 실로 짜고 그룹들을 수놓았어요.',j:'예수님께서 십자가에서 죽으실 때 성전의 휘장이 위에서부터 아래까지 둘로 찢어졌어요. 예수님의 육체가 휘장이 되어, 이제 누구든지 예수님의 피로 하나님께 나아갈 수 있어요.',r:['출 26:33','마 27:51','히 10:19-20']},
+ {k:'most',no:10,n:'지성소',o:'',d:'성막 맨 안쪽, 가로세로 십 큐빗의 정사각형 방이에요. 대제사장만 일 년에 한 번 속죄일에 피를 가지고 들어갔어요.',j:'예수님은 염소와 송아지의 피가 아니라 자기 피로 단 한 번 거룩한 곳에 들어가셔서 영원한 구속을 이루셨어요.',r:['레 16:2','히 9:11-12']},
+ {k:'ark',no:11,n:'언약궤',o:'증언궤, 개역: 법궤, 증거궤',d:'지성소 안에 둔 금으로 입힌 상자예요. 그 안에는 언약의 돌판들, 만나를 담은 금항아리, 아론의 싹 난 막대기가 있었어요.',j:'하나님의 율법을 완전히 지키신 분은 예수님뿐이에요.',r:['히 9:4']},
+ {k:'mercy',no:12,n:'긍휼의 자리',o:'시은좌, 개역: 속죄소',d:'언약궤를 덮는 순금 뚜껑이에요. 양 끝에 금 그룹 둘이 날개를 펴고 마주 보았어요. 속죄일에 대제사장이 이 위에 피를 뿌렸고, 하나님께서 이곳에서 모세와 만나 말씀하셨어요.',j:'하나님께서 예수님을 그분의 피를 믿는 믿음을 통한 화해 헌물로 세우셨어요. 율법의 돌판 위를 피가 덮듯, 예수님의 피가 우리 죄들을 덮었어요.',r:['출 25:17','출 25:22','롬 3:25']}
+];
+const TAB_X=[
+ {n:'바다',o:'솔로몬 성전, 놋 바다',d:'모세의 성막에는 물두멍이 있었고, 솔로몬이 지은 성전에는 놋을 부어 만든 아주 큰 물그릇이 있었어요. 지름이 십 큐빗이나 되어 "바다"라고 불렀어요. 놋으로 만든 황소 열두 마리가 받치고 있었어요.',r:['왕상 7:23']},
+ {n:'그룹',o:'케루빔',d:'긍휼의 자리 위와 휘장, 앙장에 수놓은 천사 같은 존재예요. 에덴동산 동쪽에서 생명나무 길을 지키던 것도 그룹들이에요.',r:['출 25:22','창 3:24']},
+ {n:'앙장과 덮개',o:'',d:'성막 위를 덮은 열 개의 고운 천과 그 위의 염소털, 붉게 물들인 숫양 가죽, 오소리 가죽 덮개예요. 밖에서는 수수해 보여도 안은 아름다웠어요.',r:['출 26:1','출 26:14']},
+ {n:'성막의 의미',o:'',d:'성막은 하나님께서 백성 가운데 거하시는 곳이었어요. 말씀이 육신이 되어 우리 가운데 거하셨다는 요한복음 1:14의 "거하시매"는 원어로 "장막을 치시다"라는 뜻이에요. 성막은 예수님을 미리 보여 주는 그림이에요.',r:['요 1:14']}
+];
+// 절기
+const FEASTS=[
+ {n:'안식일',o:'',w:'매주 일곱째 날',d:'엿새 동안 일하고 일곱째 날에 쉬는 날이에요. 하나님께서 창조를 마치시고 쉬신 것을 기억하는 날이에요.',j:'예수님 안에서 참된 안식을 누려요. 수고하고 무거운 짐 진 사람에게 예수님께서 안식을 주세요.',r:['레 23:3','마 11:28']},
+ {n:'유월절',o:'',w:'첫째 달 14일 저녁 (3~4월)',d:'이집트에서 어린양의 피를 문설주에 바른 집을 죽음의 심판이 넘어간 것을 기념해요.',j:'우리의 유월절 어린양이신 그리스도께서 우리를 위해 희생되셨어요. 예수님은 유월절에 십자가에서 죽으셨어요.',r:['레 23:5','고전 5:7'],f:'이루어짐'},
+ {n:'무교절',o:'',w:'첫째 달 15~21일',d:'이레 동안 누룩 없는 빵을 먹는 절기예요. 누룩은 성경에서 죄를 뜻할 때가 많아요.',j:'죄 없으신 예수님의 몸이 무덤에 묻히셨어요. 우리도 악의의 누룩이 아니라 순전함과 진실함으로 살아요.',r:['레 23:6','고전 5:8'],f:'이루어짐'},
+ {n:'첫 열매',o:'개역: 초실절',w:'무교절 중 안식일 다음 날',d:'추수한 첫 열매 한 단을 하나님 앞에 흔들어 드리는 날이에요.',j:'그리스도께서 죽은 자들로부터 일어나셔서 잠든 자들의 첫 열매가 되셨어요. 예수님은 바로 이날에 다시 일어나셨어요.',r:['레 23:10-11','고전 15:20'],f:'이루어짐'},
+ {n:'오순절',o:'칠칠절',w:'첫 열매에서 50일째 (5~6월)',d:'일곱 안식일을 세어 오십 일째 되는 날 새 곡식으로 헌물을 드려요. 그래서 오순절(오십 일째 절기)이라고 해요.',j:'예수님께서 하늘로 올라가신 뒤 오순절에 성령님께서 오셔서 교회가 시작되었어요.',r:['레 23:15-16','행 2:1'],f:'이루어짐'},
+ {n:'나팔절',o:'나팔들을 불어 기념하는 날',w:'일곱째 달 1일 (9~10월)',d:'나팔들을 불어 기념하고 거룩한 집회로 모이는 날이에요.',j:'많은 성경 교사들은 이 절기를 주님께서 하나님의 나팔 소리와 함께 다시 오실 일로 봐요.',r:['레 23:24','살전 4:16'],f:'앞으로'},
+ {n:'속죄일',o:'',w:'일곱째 달 10일',d:'일 년에 한 번 대제사장이 지성소에 들어가 긍휼의 자리 위에 피를 뿌려 백성의 죄를 속죄하던 날이에요.',j:'예수님은 자기 피로 단 한 번 하늘의 거룩한 곳에 들어가셨어요. 많은 성경 교사들은 장차 이스라엘이 돌아와 구원받을 일도 이 절기와 연결해서 봐요.',r:['레 23:27','히 9:12','롬 11:26'],f:'앞으로'},
+ {n:'장막절',o:'개역: 초막절',w:'일곱째 달 15~21일',d:'이레 동안 초막에 살면서 광야에서 하나님께서 돌보신 것을 기억하는 추수 감사 절기예요.',j:'많은 성경 교사들은 주님께서 다시 오셔서 다스리실 때 모든 민족이 장막절을 지킬 일로 봐요.',r:['레 23:34','레 23:42-43','슥 14:16'],f:'앞으로'},
+ {n:'부림절',o:'',w:'열두째 달 14~15일 (2~3월)',d:'에스더 시대에 유대인을 멸하려던 하만의 음모에서 하나님께서 구하신 것을 기념해요. 레위기 23장의 절기는 아니고, 나중에 정해진 절기예요.',j:'하나님은 보이지 않는 곳에서도 자기 백성을 지키세요.',r:['에 9:26','에 4:14']},
+ {n:'봉헌절',o:'개역: 수전절, 하누카',w:'아홉째 달 25일부터 8일 (12월)',d:'신구약 사이 시대에 더럽혀졌던 성전을 다시 깨끗하게 하여 봉헌한 것을 기념해요. 예수님께서도 이때 예루살렘 성전에 계셨어요.',j:'예수님은 이 절기에 자신이 아버지와 하나라고 말씀하셨어요.',r:['요 10:22']}
+];
+// 열두 사도의 죽음
+const APOS=[
+ {n:'베드로',o:'시몬, 게바',s:'t',when:'AD 64~68년경',where:'로마',how:'네로 황제의 박해 때 십자가에 거꾸로 못 박혔다고 전해져요. 예수님은 그가 어떤 죽음으로 하나님께 영광을 돌릴지 미리 말씀하셨어요.',r:['요 21:18-19']},
+ {n:'안드레',o:'베드로의 형제',s:'t',when:'AD 60년경',where:'그리스 아가야 지방 (파트라스)',how:'X자 모양의 십자가에 달려 순교했다고 전해져요.',r:['요 1:40']},
+ {n:'야고보',o:'세베대의 아들, 요한의 형제',s:'b',when:'AD 44년경',where:'예루살렘',how:'헤롯 왕(아그립바 1세)이 칼로 죽였어요. 열두 사도 중 처음으로 순교했어요. 성경에 기록된 죽음이에요.',r:['행 12:2']},
+ {n:'요한',o:'세베대의 아들, 사랑받는 제자',s:'t',when:'AD 100년경',where:'에베소',how:'밧모 섬에 갇혔다가 풀려난 뒤, 에베소에서 노년에 평안히 죽었다고 전해져요. 열두 사도 중 순교하지 않은 사람으로 알려져 있어요.',r:['계 1:9']},
+ {n:'빌립',o:'벳새다 사람',s:'t',when:'AD 80년경',where:'소아시아 히에라폴리스',how:'히에라폴리스에서 순교했다고 전해져요. 십자가에 달렸다는 이야기가 많아요.',r:['요 1:43']},
+ {n:'바돌로매',o:'나다나엘로 보기도 함',s:'t',when:'1세기',where:'아르메니아 (인도라는 전승도 있음)',how:'아르메니아에서 복음을 전하다 순교했다고 전해져요. 전승마다 방법이 달라요.',r:['마 10:3']},
+ {n:'도마',o:'디두모',s:'t',when:'AD 72년경',where:'인도 (첸나이 근처)',how:'인도까지 가서 복음을 전하다 창에 찔려 순교했다고 전해져요.',r:['요 20:28']},
+ {n:'마태',o:'레위, 세리',s:'t',when:'1세기',where:'에티오피아 또는 페르시아',how:'순교했다는 전승이 있지만, 장소와 방법은 전승마다 달라요.',r:['마 9:9']},
+ {n:'알패오의 아들 야고보',o:'작은 야고보',s:'t',when:'1세기',where:'전승이 여러 가지',how:'성경에 기록이 거의 없고, 죽음에 대한 전승도 여러 가지예요.',r:['마 10:3']},
+ {n:'다대오',o:'렙배오, 야고보의 형제 유다',s:'t',when:'1세기',where:'페르시아 또는 에데사',how:'가나안 사람 시몬과 함께 페르시아에서 순교했다는 전승이 있어요.',r:['행 1:13']},
+ {n:'시몬',o:'가나안 사람 시몬, 셀롯 시몬',s:'t',when:'1세기',where:'페르시아 등',how:'다대오와 함께 순교했다는 전승이 많지만, 다른 이야기도 있어요.',r:['행 1:13']},
+ {n:'가룟 유다',o:'예수님을 배반한 제자',s:'b',when:'AD 30년경',where:'예루살렘 근처',how:'은 삼십에 예수님을 팔고 뉘우쳤지만, 스스로 목매어 죽었어요. 그 몸이 거꾸로 떨어져 터졌다고 성경은 기록해요.',r:['마 27:5','행 1:18']},
+ {n:'맛디아',o:'유다 대신 뽑힌 사도',s:'t',when:'1세기',where:'전승이 여러 가지',how:'제비뽑기로 가룟 유다의 자리를 이었어요. 죽음에 대해서는 여러 전승이 있어요.',r:['행 1:26']},
+ {n:'바울',o:'이방인의 사도 (열두 사도 밖)',s:'t',when:'AD 67년경',where:'로마',how:'네로 황제 때 로마 시민이라 칼로 목 베임을 당했다고 전해져요. 죽음을 앞두고 선한 싸움을 싸우고 믿음을 지켰다고 고백했어요.',r:['딤후 4:6-7']}
+];
+// 성막 그림
+const TSVG1=`<svg viewBox="0 0 380 222" class="tsvg" role="img" aria-label="성막 전체 배치도">
+<rect width="380" height="222" fill="#efe3c6"/>
+<text x="190" y="16" text-anchor="middle" class="tcap">서쪽 ← 성막 뜰 전체 (100 × 50 큐빗) → 동쪽</text>
+<g data-tb="court"><rect x="10" y="30" width="360" height="180" fill="#fffdf6" stroke="#b9a67a" stroke-width="2" stroke-dasharray="1 5.2" stroke-linecap="round"/><rect x="10" y="30" width="360" height="180" fill="none" stroke="#d8cba6" stroke-width="1"/></g>
+<g data-tb="gate"><rect x="366" y="84" width="8" height="72" fill="#3b5ba5"/><rect x="366" y="108" width="8" height="24" fill="#7b2f6b"/><rect x="366" y="96" width="8" height="12" fill="#c0392b"/><rect x="366" y="132" width="8" height="12" fill="#c0392b"/></g>
+<g data-tb="altar"><rect x="271" y="111" width="18" height="18" fill="#b8763a" stroke="#7a4a1f"/><rect x="276" y="116" width="8" height="8" fill="#e8873a"/></g>
+<g data-tb="laver"><circle cx="228" cy="120" r="8" fill="#8fbfe0" stroke="#7a4a1f" stroke-width="2"/></g>
+<g data-tb="most"><rect x="82" y="102" width="36" height="36" fill="#d9a441" stroke="#8a6a22"/></g>
+<g data-tb="holy"><rect x="118" y="102" width="72" height="36" fill="#f2d38a" stroke="#8a6a22"/></g>
+<line x1="118" y1="102" x2="118" y2="138" stroke="#7b2f6b" stroke-width="2.5" data-tb="veil"/>
+<g class="tn" data-tb="gate"><circle cx="352" cy="120" r="9"/><text x="352" y="124">1</text></g>
+<g class="tn" data-tb="court"><circle cx="34" cy="54" r="9"/><text x="34" y="58">2</text></g>
+<g class="tn" data-tb="altar"><circle cx="280" cy="94" r="9"/><text x="280" y="98">3</text></g>
+<g class="tn" data-tb="laver"><circle cx="228" cy="94" r="9"/><text x="228" y="98">4</text></g>
+<g class="tn" data-tb="holy"><circle cx="154" cy="156" r="9"/><text x="154" y="160">5</text></g>
+<g class="tn" data-tb="most"><circle cx="100" cy="156" r="9"/><text x="100" y="160">10</text></g>
+<text x="154" y="124" text-anchor="middle" class="tin">성소</text><text x="100" y="124" text-anchor="middle" class="tin">지성소</text>
+<text x="352" y="200" text-anchor="middle" class="tlb">문</text><text x="280" y="148" text-anchor="middle" class="tlb">제단</text><text x="228" y="144" text-anchor="middle" class="tlb">물두멍</text>
+</svg>`;
+const TSVG2=`<svg viewBox="0 0 380 206" class="tsvg" role="img" aria-label="성막 안 확대 그림">
+<rect width="380" height="206" fill="#efe3c6"/>
+<text x="190" y="16" text-anchor="middle" class="tcap">성막 안 크게 보기 (30 × 10 큐빗)</text>
+<g data-tb="most"><rect x="16" y="40" width="114" height="114" fill="#e2b453" stroke="#8a6a22" stroke-width="1.5"/></g>
+<g data-tb="holy"><rect x="130" y="40" width="228" height="114" fill="#f6dc9c" stroke="#8a6a22" stroke-width="1.5"/></g>
+<g data-tb="veil"><rect x="127" y="40" width="7" height="114" fill="#3b5ba5"/><rect x="127" y="62" width="7" height="22" fill="#7b2f6b"/><rect x="127" y="108" width="7" height="22" fill="#c0392b"/></g>
+<rect x="356" y="40" width="5" height="114" fill="#3b5ba5"/>
+<g data-tb="ark"><rect x="53" y="88" width="40" height="22" rx="2" fill="#c8961e" stroke="#6b4e0f"/></g>
+<g data-tb="mercy"><rect x="51" y="84" width="44" height="7" rx="2" fill="#ffd34d" stroke="#6b4e0f"/><path d="M53 84q-6-14 10-16q4 8 2 16z M93 84q6-14-10-16q-4 8-2 16z" fill="#ffe27a" stroke="#6b4e0f" stroke-width=".8"/></g>
+<g data-tb="incense"><rect x="150" y="86" width="24" height="24" fill="#e0a82e" stroke="#6b4e0f"/><path d="M162 84c-4-6 4-8 0-14" stroke="#9b8fbf" stroke-width="2" fill="none"/></g>
+<g data-tb="table"><rect x="238" y="52" width="56" height="26" rx="2" fill="#c8961e" stroke="#6b4e0f"/><g fill="#f7e7c1" stroke="#a07a3a" stroke-width=".6"><circle cx="252" cy="60" r="3.5"/><circle cx="252" cy="70" r="3.5"/><circle cx="266" cy="60" r="3.5"/><circle cx="266" cy="70" r="3.5"/><circle cx="280" cy="60" r="3.5"/><circle cx="280" cy="70" r="3.5"/></g></g>
+<g data-tb="lamp"><g fill="none" stroke="#b8861b" stroke-width="2.6" stroke-linecap="round"><path d="M266 148V116"/><path d="M266 140q-24 0-24-24M266 140q24 0 24-24M266 134q-16 0-16-18M266 134q16 0 16-18M266 128q-8 0-8-12M266 128q8 0 8-12"/><path d="M254 150h24"/></g><g fill="#ff9a1f"><circle cx="242" cy="113" r="2.6"/><circle cx="250" cy="113" r="2.6"/><circle cx="258" cy="113" r="2.6"/><circle cx="266" cy="113" r="2.6"/><circle cx="274" cy="113" r="2.6"/><circle cx="282" cy="113" r="2.6"/><circle cx="290" cy="113" r="2.6"/></g></g>
+<g class="tn" data-tb="mercy"><circle cx="73" cy="56" r="9"/><text x="73" y="60">12</text></g>
+<g class="tn" data-tb="ark"><circle cx="73" cy="128" r="9"/><text x="73" y="132">11</text></g>
+<g class="tn" data-tb="veil"><circle cx="130" cy="172" r="9"/><text x="130" y="176">9</text></g>
+<g class="tn" data-tb="incense"><circle cx="162" cy="128" r="9"/><text x="162" y="132">8</text></g>
+<g class="tn" data-tb="table"><circle cx="314" cy="65" r="9"/><text x="314" y="69">6</text></g>
+<g class="tn" data-tb="lamp"><circle cx="314" cy="128" r="9"/><text x="314" y="132">7</text></g>
+<text x="73" y="170" text-anchor="middle" class="tlb">지성소</text><text x="244" y="170" text-anchor="middle" class="tlb">성소</text>
+<text x="34" y="196" class="tcap" text-anchor="start">← 서쪽</text><text x="346" y="196" class="tcap" text-anchor="end">입구 · 동쪽 →</text>
+<text x="368" y="100" class="tcap" text-anchor="middle" transform="rotate(90 368 100)">입구 휘장</text>
+</svg>`;
+function rbtn(rs){return rs.map(r=>'<button type="button" class="er" data-r="'+r+'">'+esc(r)+'</button>').join('')}
+function drawTab(){$('tabBox').innerHTML='<div class="tcard">'+TSVG1+'</div><div class="tcard">'+TSVG2+'</div><div class="tinfo" id="tInfo"><p class="mnote">그림의 번호나 기구를 누르면 설명이 나와요.</p></div>'+
+ '<div class="wfh">📋 성막 기구 모두 보기</div>'+TAB.map(t=>'<button type="button" class="tli" data-tb="'+t.k+'"><span class="tno">'+t.no+'</span><span><b>'+esc(t.n)+'</b>'+(t.o?'<small>'+esc(t.o)+'</small>':'')+'</span></button>').join('')+
+ '<div class="wfh">📌 함께 알면 좋은 것</div>'+TAB_X.map(x=>'<div class="xcard"><b>'+esc(x.n)+'</b>'+(x.o?' <small>'+esc(x.o)+'</small>':'')+'<p>'+esc(x.d)+'</p><div class="vrow">'+rbtn(x.r)+'</div></div>').join('')}
+function tInfo(k){const t=TAB.find(x=>x.k===k);if(!t)return;document.querySelectorAll('#tabBox [data-tb]').forEach(e=>e.classList.toggle('on',e.dataset.tb===k));
+ $('tInfo').innerHTML='<div class="tih"><span class="tno">'+t.no+'</span><b>'+esc(t.n)+'</b></div>'+(t.o?'<p class="mnote">'+esc(t.o)+'</p>':'')+'<p>'+esc(t.d)+'</p><p class="tj">✝ '+esc(t.j)+'</p><div class="vrow">'+rbtn(t.r)+'</div>';
+ $('tInfo').scrollIntoView({behavior:'smooth',block:'nearest'})}
+function drawFeast(){$('feastBox').innerHTML='<p class="cnote">레위기 23장에 하나님께서 정하신 절기들과, 그 뒤에 생긴 절기 두 가지예요. 날짜는 유대력이고, 괄호 안은 대략의 양력이에요.</p>'+FEASTS.map((f,i)=>'<div class="fcard"><div class="fh"><span class="fno">'+(i+1)+'</span><b>'+esc(f.n)+'</b>'+(f.f?'<span class="fbad '+(f.f==='이루어짐'?'done':'next')+'">'+(f.f==='이루어짐'?'예수님 안에서 이루어짐':'앞으로 이루어질 일')+'</span>':'')+'</div>'+(f.o?'<p class="mnote">'+esc(f.o)+'</p>':'')+'<p class="fw">📅 '+esc(f.w)+'</p><p>'+esc(f.d)+'</p><p class="tj">✝ '+esc(f.j)+'</p><div class="vrow">'+rbtn(f.r)+'</div></div>').join('')}
+function drawApos(){$('aposBox').innerHTML='<p class="cnote">성경에 죽음이 기록된 사도는 <b>세베대의 아들 야고보</b>와 <b>가룟 유다</b>뿐이에요. 나머지는 초대 교회 때부터 전해 오는 이야기(전승)라서, 장소와 방법이 전승마다 다를 수 있어요.</p>'+
+ APOS.map(a=>'<div class="acard"><div class="fh"><b>'+esc(a.n)+'</b><span class="fbad '+(a.s==='b'?'done':'trad')+'">'+(a.s==='b'?'성경 기록':'전해지는 이야기')+'</span></div><p class="mnote">'+esc(a.o)+'</p><div class="agrid"><span>언제</span><span>'+esc(a.when)+'</span><span>어디서</span><span>'+esc(a.where)+'</span></div><p>'+esc(a.how)+'</p><div class="vrow">'+rbtn(a.r)+'</div></div>').join('')}
+$('tabBox').onclick=e=>{const r=e.target.closest('.er');if(r){showVerse(r,r.closest('.tinfo,.xcard'));return}const t=e.target.closest('[data-tb]');if(t)tInfo(t.dataset.tb)};
+$('feastBox').onclick=e=>{const r=e.target.closest('.er');if(r)showVerse(r,r.closest('.fcard'))};
+$('aposBox').onclick=e=>{const r=e.target.closest('.er');if(r)showVerse(r,r.closest('.acard'))};
 
 }
 </script>
