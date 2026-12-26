@@ -249,7 +249,7 @@ form.add .primary{grid-column:1/-1}
 .wlk{display:flex;gap:8px;flex-wrap:wrap}
 .wlk a{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;background:#03c75a;color:#fff;font-weight:700;text-decoration:none}
 .wgrp{margin:18px 0 6px;font-weight:700;color:var(--ink)}
-.btabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:var(--wine2);padding:5px;border-radius:14px;margin-bottom:14px}
+.btabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:var(--wine2);padding:5px;border-radius:14px;margin-bottom:14px}
 .btabs button{flex:1;min-height:42px;border:0;border-radius:10px;background:none;font-size:15px;font-weight:600;color:var(--soft);padding:0 4px}
 .btabs button[aria-pressed=true]{background:var(--card);color:var(--hi);box-shadow:0 1px 4px rgb(0 0 0/.1)}
 .wback{min-height:40px;font-size:14px;padding:0 14px;margin:0 0 10px}
@@ -280,6 +280,22 @@ form.add .primary{grid-column:1/-1}
 .fw{font-weight:600;color:var(--hi)}
 .agrid{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin-top:8px;font-size:14px;background:var(--bg);border-radius:10px;padding:8px 10px}
 .agrid span:nth-child(odd){color:var(--soft);font-weight:700}
+.psum{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+.psum div{border-radius:14px;padding:10px 12px;text-align:center}
+.psum b{display:block;font-size:24px}.psum span{font-size:13px}
+.psum .d{background:#e1f5ee;color:#085041}.psum .n{background:#eeedfe;color:#3c3489}
+.pg{display:flex;align-items:center;gap:8px;margin:18px 0 8px;font:700 18px/1.3 "Noto Serif KR",serif}
+.pg i{width:10px;height:10px;border-radius:50%;flex:none}
+.pg.done i{background:#1d9e75}.pg.next i{background:#7f77dd}
+.pg small{font:600 12px/1 inherit;color:var(--soft);margin-left:auto}
+.pc{background:var(--card);border:1px solid var(--line);border-left:4px solid #1d9e75;border-radius:0 14px 14px 0;padding:10px 12px;margin-bottom:8px}
+.pc.next{border-left-color:#7f77dd}
+.pc .pt{font-weight:700;font-size:15px;line-height:1.5}
+.pc .pr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;font-size:13px;color:var(--soft)}
+.pc .pr em{font-style:normal;font-weight:700;color:var(--ink);min-width:58px}
+.pc .er{font-size:12px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:1px 10px;min-height:28px;color:var(--hi);font-weight:600}
+.pc .pn{margin-top:6px;font-size:13px;color:var(--soft);background:var(--bg);border-radius:8px;padding:6px 8px;line-height:1.5}
+.pc .vt{margin-top:8px;background:#fffaf0;border-left:4px solid #d4a017;border-radius:0 10px 10px 0;padding:8px 10px;font-size:14px;line-height:1.65;color:#3a2a20}
 .cnote{font-size:13px;color:var(--soft);background:var(--card);border-radius:12px;padding:10px 12px;line-height:1.55;margin:0 0 10px}
 .clg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--soft);margin:0 0 12px}
 .clg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
@@ -392,7 +408,7 @@ i.fe{display:inline-block;width:12px;height:4px;border-radius:2px;background:var
 </section>
 
 <section class="view" id="v-words">
-  <div class="btabs" role="tablist"><button type="button" data-bt="dict" aria-pressed="true">단어 사전</button><button type="button" data-bt="chron" aria-pressed="false">성경 연대기</button><button type="button" data-bt="map" aria-pressed="false">성경 지도</button><button type="button" data-bt="tab" aria-pressed="false">성막</button><button type="button" data-bt="feast" aria-pressed="false">절기</button><button type="button" data-bt="apos" aria-pressed="false">제자들</button></div>
+  <div class="btabs" role="tablist"><button type="button" data-bt="dict" aria-pressed="true">단어 사전</button><button type="button" data-bt="chron" aria-pressed="false">연대기</button><button type="button" data-bt="map" aria-pressed="false">지도</button><button type="button" data-bt="tab" aria-pressed="false">성막</button><button type="button" data-bt="feast" aria-pressed="false">절기</button><button type="button" data-bt="apos" aria-pressed="false">제자들</button><button type="button" data-bt="proph" aria-pressed="false">예언</button></div>
   <div id="bt-dict">
   <h2>성경 단어 사전</h2>
   <p class="wlead">성경의 단어를 찾아보세요. 한글, 한자, 영어로 찾을 수 있어요. 뜻풀이와 원어, 그리고 성경 전체에서 그 단어가 나오는 구절을 보여 드려요.</p>
@@ -425,6 +441,11 @@ i.fe{display:inline-block;width:12px;height:4px;border-radius:2px;background:var
   <div id="bt-feast" hidden>
     <h2>이스라엘의 절기</h2>
     <div id="feastBox"></div>
+  </div>
+  <div id="bt-proph" hidden>
+    <h2>성경의 예언</h2>
+    <p class="wlead">성경에는 미리 말씀하신 일들이 그대로 이루어진 기록이 가득해요. 이루어진 때의 순서대로 모았어요.</p>
+    <div id="prophBox"></div>
   </div>
   <div id="bt-apos" hidden>
     <h2>예수님 제자들의 죽음</h2>
@@ -2101,7 +2122,7 @@ const refName=r=>{const i=r.lastIndexOf(' ');const b=BKA.indexOf(r.slice(0,i));r
 async function showVerse(btn,host){const ex=host.querySelector('.vt');if(ex&&ex.dataset.r===btn.dataset.r){ex.remove();return}if(ex)ex.remove();
  const d=document.createElement('div');d.className='vt';d.dataset.r=btn.dataset.r;d.textContent='말씀을 불러오는 중…';host.appendChild(d);
  try{const t=await verseOf(btn.dataset.r);d.textContent=t?'"'+t+'" ('+refName(btn.dataset.r)+')':'본문을 찾지 못했어요.'}catch(e){d.textContent='본문을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'}}
-function btab(k){['dict','chron','map','tab','feast','apos'].forEach(x=>{$('bt-'+x).hidden=x!==k;document.querySelector('[data-bt="'+x+'"]').setAttribute('aria-pressed',x===k)});if(k==='map'&&!$('mapBox').innerHTML)drawMap(MAPS[0].id);if(k==='tab'&&!$('tabBox').innerHTML)drawTab();if(k==='feast'&&!$('feastBox').innerHTML)drawFeast();if(k==='apos'&&!$('aposBox').innerHTML)drawApos()}
+function btab(k){['dict','chron','map','tab','feast','apos','proph'].forEach(x=>{$('bt-'+x).hidden=x!==k;document.querySelector('[data-bt="'+x+'"]').setAttribute('aria-pressed',x===k)});if(k==='map'&&!$('mapBox').innerHTML)drawMap(MAPS[0].id);if(k==='tab'&&!$('tabBox').innerHTML)drawTab();if(k==='feast'&&!$('feastBox').innerHTML)drawFeast();if(k==='apos'&&!$('aposBox').innerHTML)drawApos();if(k==='proph'&&!$('prophBox').innerHTML)drawProph()}
 document.querySelector('.btabs').onclick=e=>{const b=e.target.closest('[data-bt]');if(b)btab(b.dataset.bt)};
 function drawChron(){const wn=new Set(WD.map(m=>m.w));
  $('chronL').innerHTML=CHRON.map((c,i)=>'<div class="ce g'+c.g+'"><div class="rail"><i></i>'+(i<CHRON.length-1?'<b></b>':'')+'</div><div class="box"><button type="button" class="hd" data-ci="'+i+'" aria-expanded="'+(i===0)+'"><span class="yr">'+esc(c.y)+'</span><span class="nm">'+esc(c.n)+'</span><span class="sb">'+esc(c.s)+' · 사건 '+c.ev.length+'개</span></button><div class="dt"'+(i?' hidden':'')+'>'+(c.nt?'<p class="cnt">'+esc(c.nt)+'</p>':'')+
@@ -2242,6 +2263,73 @@ function drawApos(){$('aposBox').innerHTML='<p class="cnote">성경에 죽음이
 $('tabBox').onclick=e=>{const r=e.target.closest('.er');if(r){showVerse(r,r.closest('.tinfo,.xcard'));return}const t=e.target.closest('[data-tb]');if(t)tInfo(t.dataset.tb)};
 $('feastBox').onclick=e=>{const r=e.target.closest('.er');if(r)showVerse(r,r.closest('.fcard'))};
 $('aposBox').onclick=e=>{const r=e.target.closest('.er');if(r)showVerse(r,r.closest('.acard'))};
+
+// 성경 예언 (성취 시대순)
+const PROPH=[
+{n:'구약 시대에 이루어진 예언',g:'done',it:[
+ {t:'아브라함의 자손이 이방 땅에서 종살이하고 큰 재산을 가지고 나옴',p:'창 15:13-14',pw:'아브라함에게 (BC 2080년경)',f:'출 12:41',fw:'출애굽 (BC 1446년)'},
+ {t:'요시야라는 이름의 왕이 벧엘의 제단을 허묾',p:'왕상 13:2',pw:'유다에서 온 하나님의 사람 (BC 930년경)',f:'왕하 23:15-16',fw:'요시야 왕 (BC 620년경) · 약 300년 뒤',nt:'태어나기 약 300년 전에 이름까지 예언되었어요.'},
+ {t:'고레스라는 왕이 예루살렘과 성전을 다시 세우게 함',p:'사 44:28',pw:'이사야 (BC 700년경)',f:'스 1:1',fw:'페르시아 왕 고레스 (BC 538년)',nt:'고레스가 태어나기 오래전에 이름이 예언되었어요.'},
+ {t:'유다가 칠십 년 동안 바빌론을 섬김',p:'렘 25:11',pw:'예레미야 (BC 605년경)',f:'단 9:2',fw:'포로 생활과 귀환 (BC 605~538년경)'},
+ {t:'네 왕국이 차례로 일어남 (금, 은, 놋, 쇠)',p:'단 2:38-40',pw:'다니엘 (BC 600년경)',f:'단 8:20-21',fw:'바빌론 → 메대·페르시아 (BC 539) → 그리스 (BC 331) → 로마',nt:'다니엘 8장은 메대·페르시아와 그리스의 이름까지 밝혀요. 넷째 쇠 왕국은 로마로 보는 견해가 많아요.'}]},
+{n:'예수님의 오심과 생애',g:'done',it:[
+ {t:'여자의 씨가 뱀의 머리를 상하게 함',p:'창 3:15',pw:'에덴동산에서 하나님께서',f:'갈 4:4',fw:'예수님의 탄생',nt:'성경의 첫 복음 약속이에요.'},
+ {t:'아브라함의 씨 안에서 모든 민족이 복을 받음',p:'창 22:18',pw:'아브라함에게 (BC 2050년경)',f:'갈 3:16',fw:'그 씨는 그리스도'},
+ {t:'유다 지파에서 나심',p:'창 49:10',pw:'야곱 (BC 1860년경)',f:'히 7:14',fw:'예수님의 탄생'},
+ {t:'이새(다윗)의 줄기에서 나심',p:'사 11:1',pw:'이사야 (BC 700년경)',f:'눅 1:32',fw:'예수님의 탄생'},
+ {t:'처녀가 아들을 낳음',p:'사 7:14',pw:'이사야 (BC 735년경)',f:'마 1:22-23',fw:'예수님의 탄생 (BC 5년경)'},
+ {t:'베들레헴에서 나심',p:'미 5:2',pw:'미가 (BC 700년경)',f:'마 2:5-6',fw:'예수님의 탄생 (BC 5년경)'},
+ {t:'앞서 길을 예비하는 자가 옴',p:'사 40:3',pw:'이사야 (BC 700년경)',f:'마 3:3',fw:'침례자 요한 (AD 26년경)'},
+ {t:'갈릴리에 큰 빛이 비침',p:'사 9:1-2',pw:'이사야 (BC 730년경)',f:'마 4:14-16',fw:'예수님의 갈릴리 사역'},
+ {t:'눈먼 자가 보고 다리 저는 자가 뜀',p:'사 35:5-6',pw:'이사야 (BC 700년경)',f:'마 11:5',fw:'예수님의 표적들'},
+ {t:'왕이 나귀를 타고 예루살렘에 오심',p:'슥 9:9',pw:'스가랴 (BC 520년경)',f:'마 21:4-5',fw:'예루살렘 입성 (AD 30년경)'}]},
+{n:'예수님의 고난과 죽음과 부활',g:'done',it:[
+ {t:'함께 빵을 먹던 친구가 배반함',p:'시 41:9',pw:'다윗 (BC 1000년경)',f:'요 13:18',fw:'가룟 유다'},
+ {t:'은 서른 개에 팔리고 그 돈이 토기장이에게 감',p:'슥 11:12-13',pw:'스가랴 (BC 520년경)',f:'마 27:9-10',fw:'토기장이의 밭'},
+ {t:'침 뱉음과 매 맞음을 당하심',p:'사 50:6',pw:'이사야 (BC 700년경)',f:'마 26:67',fw:'공회 앞에서'},
+ {t:'손과 발이 찔리심',p:'시 22:16',pw:'다윗 (BC 1000년경)',f:'눅 24:39',fw:'십자가',nt:'십자가 처형이 생기기 수백 년 전에 기록되었어요.'},
+ {t:'옷을 나누고 겉옷을 놓고 제비 뽑음',p:'시 22:18',pw:'다윗 (BC 1000년경)',f:'요 19:24',fw:'십자가 아래 군인들'},
+ {t:'범법자들과 함께 계수되심',p:'사 53:12',pw:'이사야 (BC 700년경)',f:'막 15:28',fw:'두 강도 사이에서',nt:'마가복음 15:28은 흠정역에 있고, 다른 번역본에는 이 절이 삭제되어 있어요.'},
+ {t:'우리 범법들로 인해 상하심',p:'사 53:5',pw:'이사야 (BC 700년경)',f:'벧전 2:24',fw:'십자가 (AD 30년경)'},
+ {t:'뼈가 하나도 꺾이지 않음',p:'시 34:20',pw:'다윗 (BC 1000년경)',f:'요 19:36',fw:'십자가'},
+ {t:'사람들이 자기들이 찌른 이를 바라봄',p:'슥 12:10',pw:'스가랴 (BC 520년경)',f:'요 19:37',fw:'창에 찔리심'},
+ {t:'부자의 무덤에 묻히심',p:'사 53:9',pw:'이사야 (BC 700년경)',f:'마 27:57',fw:'아리마대 요셉의 무덤'},
+ {t:'메시아가 끊어짐',p:'단 9:26',pw:'다니엘 (BC 538년경)',f:'',fw:'십자가 (AD 30년경)',nt:'많은 성경 교사들은 다니엘의 육십구 이레 뒤에 메시아가 끊어진다는 이 예언을 예수님의 십자가로 봐요.'},
+ {t:'썩음을 보지 않고 다시 일어나심',p:'시 16:10',pw:'다윗 (BC 1000년경)',f:'행 2:31',fw:'부활 (셋째 날)'},
+ {t:'높은 곳으로 올라가심',p:'시 68:18',pw:'다윗 (BC 1000년경)',f:'엡 4:8',fw:'승천'}]},
+{n:'예수님의 예언과 교회 시대',g:'done',it:[
+ {t:'셋째 날에 다시 일어나리라',p:'마 16:21',pw:'예수님께서 직접',f:'마 28:6',fw:'부활 (AD 30년경)'},
+ {t:'베드로가 세 번 부인하리라',p:'마 26:34',pw:'예수님께서 직접',f:'마 26:75',fw:'그날 밤'},
+ {t:'모든 육체에게 영을 부어 주리라',p:'욜 2:28',pw:'요엘',f:'행 2:16-17',fw:'오순절 (AD 30년경)'},
+ {t:'성전의 돌 하나도 다른 돌 위에 남지 않으리라',p:'마 24:2',pw:'예수님께서 직접 (AD 30년경)',f:'',fw:'로마 군대가 예루살렘 성전을 무너뜨림 (AD 70년)',nt:'역사 기록으로 이루어진 예언이에요.'},
+ {t:'흩어진 이스라엘 자손을 그들의 땅으로 모으리라',p:'겔 37:21',pw:'에스겔 (BC 580년경)',f:'',fw:'',nt:'많은 성경 교사들은 1948년 이스라엘이 다시 나라를 세운 것을 이 예언과 연결해서 봐요.'}]},
+{n:'앞으로 이루어질 예언',g:'next',nt:'앞으로 올 일의 순서는 해석에 따라 견해가 나뉘어요. 여기에는 많은 성경 교사들이 믿는 순서(7년 환난 전 휴거)를 따랐어요.',it:[
+ {t:'마지막 때의 모습: 거짓 그리스도, 전쟁, 기근, 지진',p:'마 24:5-7',pw:'예수님께서 직접',nt:'많은 성경 교사들은 이런 모습이 지금 이미 나타나고 있다고 봐요.'},
+ {t:'마지막 날들에 사람들이 자기를 사랑함',p:'딤후 3:1-2',pw:'바울',nt:'많은 성경 교사들은 이런 모습이 지금 이미 나타나고 있다고 봐요.'},
+ {t:'많은 사람이 이리저리 다니고 지식이 증가함',p:'단 12:4',pw:'다니엘',nt:'많은 성경 교사들은 이런 모습이 지금 이미 나타나고 있다고 봐요.'},
+ {t:'교회의 휴거: 주님께서 성도들을 데려가심',p:'요 14:3',pw:'예수님께서 직접',f2:'살전 4:17'},
+ {t:'그리스도의 심판석, 믿는 자들의 상급',p:'고후 5:10',pw:'바울'},
+ {t:'죄의 사람, 멸망의 아들이 드러남',p:'살후 2:3-4',pw:'바울',f2:'단 9:27'},
+ {t:'황폐하게 하는 가증한 것이 거룩한 곳에 섬',p:'마 24:15',pw:'예수님께서 직접'},
+ {t:'전에 없던 큰 환난',p:'마 24:21',pw:'예수님께서 직접'},
+ {t:'아마겟돈에 모임',p:'계 16:16',pw:'요한'},
+ {t:'주 예수님께서 하늘로 올라가신 그대로 다시 오심',p:'행 1:11',pw:'천사들',f2:'계 19:11'},
+ {t:'주님의 발이 올리브 산 위에 서심',p:'슥 14:4',pw:'스가랴'},
+ {t:'온 이스라엘이 구원을 받음',p:'롬 11:26',pw:'바울',f2:'슥 12:10'},
+ {t:'천 년 동안 다스리심, 이리와 어린양이 함께 거함',p:'계 20:4',pw:'요한',f2:'사 11:6'},
+ {t:'천 년이 찬 뒤 사탄이 잠시 풀려남',p:'계 20:7-8',pw:'요한'},
+ {t:'크고 흰 왕좌 심판',p:'계 20:12',pw:'요한'},
+ {t:'새 하늘들과 새 땅',p:'사 65:17',pw:'이사야',f2:'계 21:1'}]}
+];
+
+function drawProph(){const D=PROPH.filter(g=>g.g==='done').reduce((a,g)=>a+g.it.length,0),N=PROPH.filter(g=>g.g==='next').reduce((a,g)=>a+g.it.length,0);
+ const b=r=>r?'<button type="button" class="er" data-r="'+r+'">'+esc(r)+'</button>':'';
+ $('prophBox').innerHTML='<div class="psum"><div class="d"><b>'+D+'</b><span>이미 이루어진 예언</span></div><div class="n"><b>'+N+'</b><span>앞으로 이루어질 예언</span></div></div>'+
+ PROPH.map(g=>'<div class="pg '+g.g+'"><i></i>'+esc(g.n)+'<small>'+g.it.length+'개</small></div>'+(g.nt?'<p class="cnote">'+esc(g.nt)+'</p>':'')+g.it.map(x=>'<div class="pc '+g.g+'"><div class="pt">'+esc(x.t)+'</div>'+
+  '<div class="pr"><em>📜 예언</em>'+b(x.p)+'<span>'+esc(x.pw||'')+'</span></div>'+
+  (g.g==='done'?((x.f||x.fw)?'<div class="pr"><em>✅ 이루어짐</em>'+b(x.f)+'<span>'+esc(x.fw||'')+'</span></div>':''):'<div class="pr"><em>⏳ 앞으로</em>'+(x.f2?b(x.f2)+'<span>함께 보기</span>':'<span>앞으로 이루어질 일</span>')+'</div>')+
+  (x.nt?'<div class="pn">'+esc(x.nt)+'</div>':'')+'</div>').join('')).join('')}
+$('prophBox').onclick=e=>{const r=e.target.closest('.er');if(r)showVerse(r,r.closest('.pc'))};
 
 }
 </script>
