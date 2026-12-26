@@ -249,7 +249,7 @@ form.add .primary{grid-column:1/-1}
 .wlk{display:flex;gap:8px;flex-wrap:wrap}
 .wlk a{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;background:#03c75a;color:#fff;font-weight:700;text-decoration:none}
 .wgrp{margin:18px 0 6px;font-weight:700;color:var(--ink)}
-.btabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;background:var(--wine2);padding:5px;border-radius:14px;margin-bottom:14px}
+.btabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:var(--wine2);padding:5px;border-radius:14px;margin-bottom:14px}
 .btabs button{flex:1;min-height:42px;border:0;border-radius:10px;background:none;font-size:15px;font-weight:600;color:var(--soft);padding:0 4px}
 .btabs button[aria-pressed=true]{background:var(--card);color:var(--hi);box-shadow:0 1px 4px rgb(0 0 0/.1)}
 .wback{min-height:40px;font-size:14px;padding:0 14px;margin:0 0 10px}
@@ -296,6 +296,16 @@ form.add .primary{grid-column:1/-1}
 .pc .er{font-size:12px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:1px 10px;min-height:28px;color:var(--hi);font-weight:600}
 .pc .pn{margin-top:6px;font-size:13px;color:var(--soft);background:var(--bg);border-radius:8px;padding:6px 8px;line-height:1.5}
 .pc .vt{margin-top:8px;background:#fffaf0;border-left:4px solid #d4a017;border-radius:0 10px 10px 0;padding:8px 10px;font-size:14px;line-height:1.65;color:#3a2a20}
+.mc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.mc .mh{display:flex;align-items:flex-start;gap:10px}
+.mc .mh b{flex:1;font-size:16px;line-height:1.45}
+.mc .cat{flex:none;font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px}
+.cat.병{background:#e1f5ee;color:#085041}.cat.마귀{background:#faece7;color:#712b13}.cat.자연{background:#e6f1fb;color:#0c447c}.cat.살림{background:#fbeaf0;color:#72243e}.cat.기타{background:#faeeda;color:#633806}
+.mc .mw{font-size:13px;color:var(--soft);margin-top:4px}
+.mc p{margin:6px 0 0;line-height:1.65;font-size:15px}
+.mc .pm{background:var(--wine2);border-radius:10px;padding:8px 10px}
+.mc .al{font-size:12px;color:var(--soft)}
+.mc .vt{margin-top:8px;background:#fffaf0;border-left:4px solid #d4a017;border-radius:0 10px 10px 0;padding:8px 10px;font-size:14px;line-height:1.65;color:#3a2a20}
 .cnote{font-size:13px;color:var(--soft);background:var(--card);border-radius:12px;padding:10px 12px;line-height:1.55;margin:0 0 10px}
 .clg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--soft);margin:0 0 12px}
 .clg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
@@ -408,7 +418,7 @@ i.fe{display:inline-block;width:12px;height:4px;border-radius:2px;background:var
 </section>
 
 <section class="view" id="v-words">
-  <div class="btabs" role="tablist"><button type="button" data-bt="dict" aria-pressed="true">단어 사전</button><button type="button" data-bt="chron" aria-pressed="false">연대기</button><button type="button" data-bt="map" aria-pressed="false">지도</button><button type="button" data-bt="tab" aria-pressed="false">성막</button><button type="button" data-bt="feast" aria-pressed="false">절기</button><button type="button" data-bt="apos" aria-pressed="false">제자들</button><button type="button" data-bt="proph" aria-pressed="false">예언</button></div>
+  <div class="btabs" role="tablist"><button type="button" data-bt="dict" aria-pressed="true">단어 사전</button><button type="button" data-bt="chron" aria-pressed="false">연대기</button><button type="button" data-bt="map" aria-pressed="false">지도</button><button type="button" data-bt="tab" aria-pressed="false">성막</button><button type="button" data-bt="feast" aria-pressed="false">절기</button><button type="button" data-bt="apos" aria-pressed="false">제자들</button><button type="button" data-bt="proph" aria-pressed="false">예언</button><button type="button" data-bt="mir" aria-pressed="false">기적</button><button type="button" data-bt="par" aria-pressed="false">비유</button></div>
   <div id="bt-dict">
   <h2>성경 단어 사전</h2>
   <p class="wlead">성경의 단어를 찾아보세요. 한글, 한자, 영어로 찾을 수 있어요. 뜻풀이와 원어, 그리고 성경 전체에서 그 단어가 나오는 구절을 보여 드려요.</p>
@@ -446,6 +456,17 @@ i.fe{display:inline-block;width:12px;height:4px;border-radius:2px;background:var
     <h2>성경의 예언</h2>
     <p class="wlead">성경에는 미리 말씀하신 일들이 그대로 이루어진 기록이 가득해요. 이루어진 때의 순서대로 모았어요.</p>
     <div id="prophBox"></div>
+  </div>
+  <div id="bt-mir" hidden>
+    <h2>예수님의 기적</h2>
+    <p class="wlead">예수님께서 행하신 표적들을 일어난 순서대로 모았어요. 요한은 이 표적들이 기록된 것은 예수님이 그리스도이심을 믿고 생명을 얻게 하려는 것이라고 했어요 (요 20:31).</p>
+    <div class="mchips" id="mirF"></div>
+    <div id="mirBox"></div>
+  </div>
+  <div id="bt-par" hidden>
+    <h2>예수님의 비유</h2>
+    <p class="wlead">예수님은 하늘의 왕국을 땅의 이야기로 가르치셨어요. 이야기와 그 뜻을 함께 보세요.</p>
+    <div id="parBox"></div>
   </div>
   <div id="bt-apos" hidden>
     <h2>예수님 제자들의 죽음</h2>
@@ -2122,7 +2143,7 @@ const refName=r=>{const i=r.lastIndexOf(' ');const b=BKA.indexOf(r.slice(0,i));r
 async function showVerse(btn,host){const ex=host.querySelector('.vt');if(ex&&ex.dataset.r===btn.dataset.r){ex.remove();return}if(ex)ex.remove();
  const d=document.createElement('div');d.className='vt';d.dataset.r=btn.dataset.r;d.textContent='말씀을 불러오는 중…';host.appendChild(d);
  try{const t=await verseOf(btn.dataset.r);d.textContent=t?'"'+t+'" ('+refName(btn.dataset.r)+')':'본문을 찾지 못했어요.'}catch(e){d.textContent='본문을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'}}
-function btab(k){['dict','chron','map','tab','feast','apos','proph'].forEach(x=>{$('bt-'+x).hidden=x!==k;document.querySelector('[data-bt="'+x+'"]').setAttribute('aria-pressed',x===k)});if(k==='map'&&!$('mapBox').innerHTML)drawMap(MAPS[0].id);if(k==='tab'&&!$('tabBox').innerHTML)drawTab();if(k==='feast'&&!$('feastBox').innerHTML)drawFeast();if(k==='apos'&&!$('aposBox').innerHTML)drawApos();if(k==='proph'&&!$('prophBox').innerHTML)drawProph()}
+function btab(k){['dict','chron','map','tab','feast','apos','proph','mir','par'].forEach(x=>{$('bt-'+x).hidden=x!==k;document.querySelector('[data-bt="'+x+'"]').setAttribute('aria-pressed',x===k)});if(k==='map'&&!$('mapBox').innerHTML)drawMap(MAPS[0].id);if(k==='tab'&&!$('tabBox').innerHTML)drawTab();if(k==='feast'&&!$('feastBox').innerHTML)drawFeast();if(k==='apos'&&!$('aposBox').innerHTML)drawApos();if(k==='proph'&&!$('prophBox').innerHTML)drawProph();if(k==='mir'&&!$('mirBox').innerHTML)drawMir('');if(k==='par'&&!$('parBox').innerHTML)drawPar()}
 document.querySelector('.btabs').onclick=e=>{const b=e.target.closest('[data-bt]');if(b)btab(b.dataset.bt)};
 function drawChron(){const wn=new Set(WD.map(m=>m.w));
  $('chronL').innerHTML=CHRON.map((c,i)=>'<div class="ce g'+c.g+'"><div class="rail"><i></i>'+(i<CHRON.length-1?'<b></b>':'')+'</div><div class="box"><button type="button" class="hd" data-ci="'+i+'" aria-expanded="'+(i===0)+'"><span class="yr">'+esc(c.y)+'</span><span class="nm">'+esc(c.n)+'</span><span class="sb">'+esc(c.s)+' · 사건 '+c.ev.length+'개</span></button><div class="dt"'+(i?' hidden':'')+'>'+(c.nt?'<p class="cnt">'+esc(c.nt)+'</p>':'')+
@@ -2330,6 +2351,94 @@ function drawProph(){const D=PROPH.filter(g=>g.g==='done').reduce((a,g)=>a+g.it.
   (g.g==='done'?((x.f||x.fw)?'<div class="pr"><em>✅ 이루어짐</em>'+b(x.f)+'<span>'+esc(x.fw||'')+'</span></div>':''):'<div class="pr"><em>⏳ 앞으로</em>'+(x.f2?b(x.f2)+'<span>함께 보기</span>':'<span>앞으로 이루어질 일</span>')+'</div>')+
   (x.nt?'<div class="pn">'+esc(x.nt)+'</div>':'')+'</div>').join('')).join('')}
 $('prophBox').onclick=e=>{const r=e.target.closest('.er');if(r)showVerse(r,r.closest('.pc'))};
+
+// 예수님의 기적 (일어난 순서대로, 대략)
+const MIR=[
+ {t:'물을 포도즙으로 바꾸심',c:'자연',w:'갈릴리 가나',r:'요 2:9',al:'요 2:1-11',d:'혼인 잔치에 포도즙이 떨어지자 항아리의 물을 좋은 포도즙으로 바꾸셨어요. 예수님의 첫 표적이에요.'},
+ {t:'왕의 신하의 아들을 고치심',c:'병',w:'가나에서 가버나움으로',r:'요 4:50',al:'요 4:46-54',d:'멀리 떨어진 곳에서 말씀 한마디로 죽어 가던 아이를 살리셨어요.'},
+ {t:'회당에서 부정한 영을 쫓아내심',c:'마귀',w:'가버나움',r:'막 1:25-26',al:'눅 4:33-35',d:'안식일 회당에서 부정한 영을 꾸짖어 나가게 하셨어요. 사람들이 그 권세에 놀랐어요.'},
+ {t:'베드로의 장모의 열병을 고치심',c:'병',w:'가버나움',r:'막 1:31',al:'마 8:14-15, 눅 4:38-39',d:'손을 잡아 일으키시자 열병이 떠나고 곧바로 일어나 섬겼어요.'},
+ {t:'그물이 찢어질 만큼 물고기를 잡게 하심',c:'자연',w:'갈릴리 바다',r:'눅 5:6',al:'눅 5:1-11',d:'밤새 아무것도 못 잡은 베드로에게 깊은 데 그물을 내리라 하셨어요. 이 일 뒤 베드로가 모든 것을 버리고 따랐어요.'},
+ {t:'나병 환자를 깨끗하게 하심',c:'병',w:'갈릴리',r:'막 1:41-42',al:'마 8:2-3, 눅 5:12-13',d:'아무도 만지지 않던 나병 환자에게 손을 대시며 내가 원하노니 정결하게 되라고 하셨어요.'},
+ {t:'지붕을 뚫고 내려온 중풍 병자를 고치심',c:'병',w:'가버나움',r:'막 2:11-12',al:'마 9:2-7, 눅 5:18-25',d:'먼저 네 죄들이 용서받았다고 하시고, 일어나 자리를 들고 걸어가게 하셨어요. 예수님께 죄를 용서하는 권세가 있음을 보여 주셨어요.'},
+ {t:'베데스다 못가의 서른여덟 해 된 병자',c:'병',w:'예루살렘',r:'요 5:8-9',al:'요 5:1-9',d:'서른여덟 해 동안 누워 있던 사람에게 일어나 걸어가라고 하시자 즉시 온전해졌어요.'},
+ {t:'손 마른 사람을 고치심',c:'병',w:'회당',r:'막 3:5',al:'마 12:10-13, 눅 6:6-10',d:'안식일에 손을 내밀라 하시자 그 손이 회복되었어요.'},
+ {t:'백부장의 종을 고치심',c:'병',w:'가버나움',r:'마 8:13',al:'눅 7:1-10',d:'말씀만 하시면 낫겠다는 백부장의 큰 믿음을 칭찬하시고 그 종을 고치셨어요.'},
+ {t:'나인 성 과부의 아들을 살리심',c:'살림',w:'나인',r:'눅 7:14-15',al:'눅 7:11-17',d:'하나뿐인 아들을 잃은 과부를 불쌍히 여기셔서 관에 손을 대시고 청년을 살리셨어요.'},
+ {t:'바람과 바다를 잔잔하게 하심',c:'자연',w:'갈릴리 바다',r:'막 4:39',al:'마 8:23-27, 눅 8:22-25',d:'큰 풍랑 속에서 바람을 꾸짖으시자 아주 고요해졌어요. 제자들은 바람과 바다도 순종하는 이분이 누구신가 했어요.'},
+ {t:'군대라는 이름의 부정한 영들을 쫓아내심',c:'마귀',w:'가다라 사람들의 지방',r:'막 5:13',al:'마 8:28-34, 눅 8:26-39',d:'무덤 사이에 살던 사람에게서 많은 부정한 영들을 쫓아내셨어요. 그 영들이 돼지 떼 속으로 들어가 바다에 빠졌어요.'},
+ {t:'열두 해 혈루증 앓던 여인',c:'병',w:'가버나움 근처',r:'막 5:29',al:'마 9:20-22, 눅 8:43-48',d:'옷자락만 만져도 낫겠다고 믿은 여인이 즉시 나았어요. 예수님은 네 믿음이 너를 온전하게 하였다고 하셨어요.'},
+ {t:'야이로의 딸을 살리심',c:'살림',w:'가버나움',r:'막 5:41-42',al:'마 9:18-26, 눅 8:41-56',d:'달리다굼, 곧 소녀야 일어나라고 하시자 죽었던 열두 살 소녀가 일어나 걸었어요.'},
+ {t:'두 눈먼 사람을 고치심',c:'병',w:'갈릴리',r:'마 9:29-30',al:'마 9:27-31',d:'너희 믿음대로 되라 하시며 눈에 손을 대시자 눈이 열렸어요.'},
+ {t:'말 못 하는 사람에게서 마귀를 쫓아내심',c:'마귀',w:'갈릴리',r:'마 9:33',al:'마 9:32-33',d:'마귀가 쫓겨나자 말 못 하던 사람이 말을 했어요.'},
+ {t:'오천 명을 먹이심',c:'자연',w:'벳새다 근처 들판',r:'마 14:21',al:'막 6:35-44, 눅 9:12-17, 요 6:5-13',d:'보리빵 다섯 개와 물고기 두 마리로 남자만 오천 명을 먹이시고 열두 바구니가 남았어요. 네 복음서에 모두 기록된 기적이에요.'},
+ {t:'바다 위를 걸으심',c:'자연',w:'갈릴리 바다',r:'마 14:25',al:'막 6:48-51, 요 6:19-21',d:'밤에 바다 위를 걸어 제자들에게 오셨어요. 베드로도 잠시 물 위를 걸었지만 바람을 보고 무서워 빠져 갔어요.'},
+ {t:'수로보니게 여인의 딸에게서 마귀를 쫓아내심',c:'마귀',w:'두로와 시돈 지방',r:'막 7:29-30',al:'마 15:21-28',d:'이방 여인의 겸손하고 끈질긴 믿음을 보시고 멀리 있는 딸을 고치셨어요.'},
+ {t:'귀먹고 말 더듬는 사람을 고치심',c:'병',w:'데가볼리',r:'막 7:34-35',al:'막 7:31-37',d:'에바다, 곧 열리라고 하시자 귀가 열리고 말을 분명하게 했어요.'},
+ {t:'사천 명을 먹이심',c:'자연',w:'갈릴리 바다 근처',r:'막 8:8-9',al:'마 15:32-38',d:'빵 일곱 개와 작은 물고기 몇 마리로 사천 명을 먹이시고 일곱 바구니가 남았어요.'},
+ {t:'벳새다의 눈먼 사람을 고치심',c:'병',w:'벳새다',r:'막 8:25',al:'막 8:22-26',d:'두 번 안수하셔서 모든 사람을 또렷하게 보게 하셨어요.'},
+ {t:'산 위에서 모습이 변하심',c:'기타',w:'높은 산',r:'마 17:2',al:'막 9:2-8, 눅 9:28-36',d:'베드로, 야고보, 요한 앞에서 얼굴이 해같이 빛나고 옷이 빛같이 희게 되셨어요. 모세와 엘리야가 함께 나타났어요.'},
+ {t:'더러운 영에 사로잡힌 아이를 고치심',c:'마귀',w:'산 아래',r:'막 9:25-27',al:'마 17:14-18, 눅 9:37-42',d:'제자들이 쫓아내지 못한 더러운 영을 꾸짖어 나가게 하시고 아이를 일으키셨어요.'},
+ {t:'물고기 입에서 나온 돈으로 세금을 내심',c:'자연',w:'가버나움',r:'마 17:27',al:'마 17:24-27',d:'베드로에게 처음 잡히는 물고기의 입에서 돈을 꺼내 세금을 내게 하셨어요.'},
+ {t:'날 때부터 눈먼 사람을 고치심',c:'병',w:'예루살렘 실로암 못',r:'요 9:6-7',al:'요 9:1-41',d:'진흙을 눈에 바르시고 실로암 못에서 씻게 하시자 보게 되었어요. 예수님은 내가 세상의 빛이라고 하셨어요.'},
+ {t:'열여덟 해 동안 허리가 굽은 여인을 고치심',c:'병',w:'회당',r:'눅 13:12-13',al:'눅 13:10-17',d:'안식일에 안수하시자 즉시 몸을 곧게 펴고 하나님께 영광을 돌렸어요.'},
+ {t:'수종병 든 사람을 고치심',c:'병',w:'바리새인의 집',r:'눅 14:4',al:'눅 14:1-6',d:'안식일에 몸이 붓는 병을 앓던 사람을 고치셨어요.'},
+ {t:'나사로를 살리심',c:'살림',w:'베다니',r:'요 11:43-44',al:'요 11:1-44',d:'죽은 지 나흘이 된 나사로에게 나오라고 외치시자 무덤에서 걸어 나왔어요. 예수님은 내가 부활이요 생명이라고 하셨어요.'},
+ {t:'열 명의 나병 환자를 고치심',c:'병',w:'사마리아와 갈릴리 사이',r:'눅 17:14-15',al:'눅 17:11-19',d:'열 명이 다 나았지만 돌아와 감사한 사람은 사마리아 사람 하나뿐이었어요.'},
+ {t:'여리고의 눈먼 바디매오를 고치심',c:'병',w:'여리고',r:'막 10:52',al:'마 20:29-34, 눅 18:35-43',d:'다윗의 자손 예수님이여 나를 불쌍히 여기소서 하고 외친 바디매오가 즉시 보게 되어 예수님을 따랐어요.'},
+ {t:'열매 없는 무화과나무가 마름',c:'자연',w:'예루살렘 가는 길',r:'마 21:19',al:'막 11:12-14, 20-21',d:'잎만 무성하고 열매가 없는 무화과나무가 곧 말랐어요. 겉모양만 있고 열매가 없는 믿음을 경고하신 표적이에요.'},
+ {t:'대제사장 종의 귀를 고치심',c:'병',w:'겟세마네 동산',r:'눅 22:51',al:'요 18:10',d:'예수님을 잡으러 온 사람의 잘린 귀를 손을 대어 낫게 하셨어요. 마지막까지 원수를 사랑하셨어요.'},
+ {t:'부활 뒤 다시 물고기를 많이 잡게 하심',c:'자연',w:'디베랴 바다',r:'요 21:6',al:'요 21:1-14',d:'배 오른쪽에 그물을 던지라 하시자 큰 물고기 153마리가 잡혔어요.'},
+ {t:'예수님께서 친히 다시 일어나심',c:'살림',w:'예루살렘',r:'마 28:6',al:'막 16:6, 눅 24:6, 요 20',d:'가장 큰 표적은 예수님 자신의 부활이에요. 우리 죄들로 인해 죽으셨다가 셋째 날 다시 일어나셨어요.'}
+];
+// 예수님의 비유
+const PAR=[
+ {t:'등잔대 위의 등불',r:'마 5:15',al:'막 4:21, 눅 8:16',d:'등불을 켜서 통 아래 두지 않고 등잔대 위에 두어 집 안을 비춰요.',m:'믿는 사람은 세상의 빛이에요. 그 빛을 숨기지 말고 드러내야 해요.'},
+ {t:'반석 위에 지은 집',r:'마 7:24',al:'눅 6:47-49',d:'반석 위에 지은 집은 비와 바람에도 무너지지 않았지만, 모래 위의 집은 크게 무너졌어요.',m:'예수님의 말씀을 듣고 행하는 사람이 흔들리지 않아요.'},
+ {t:'새 포도즙과 낡은 부대',r:'마 9:17',al:'막 2:22, 눅 5:37-38',d:'새 포도즙을 낡은 부대에 넣으면 부대가 터져요.',m:'예수님이 주시는 새 생명은 옛 형식에 담을 수 없어요.'},
+ {t:'씨 뿌리는 자',r:'마 13:3',al:'막 4:3-20, 눅 8:5-15',d:'씨가 길가, 돌밭, 가시덤불, 좋은 땅에 떨어졌는데, 좋은 땅에서만 많은 열매를 맺었어요.',m:'말씀을 듣고 깨닫는 사람이 열매를 맺어요. 예수님께서 직접 뜻을 풀어 주신 비유예요.',v:'마 13:23'},
+ {t:'밭의 가라지',r:'마 13:24',al:'마 13:24-30, 36-43',d:'좋은 씨를 뿌린 밭에 원수가 가라지를 뿌렸어요. 주인은 추수 때까지 함께 자라게 두었어요.',m:'세상 끝에 하나님께서 의인과 악인을 가르실 거예요.'},
+ {t:'겨자씨',r:'마 13:31',al:'막 4:30-32, 눅 13:18-19',d:'모든 씨보다 작은 겨자씨가 자라 새들이 깃들이는 나무가 돼요.',m:'하늘의 왕국은 작게 시작해서 크게 자라요.'},
+ {t:'누룩',r:'마 13:33',al:'눅 13:20-21',d:'여자가 누룩을 가루 서 말 속에 넣었더니 온통 부풀었어요.',m:'작은 것이 조용히 전체에 퍼지는 모습이에요. 해석은 여러 견해가 있어요.'},
+ {t:'밭에 숨겨진 보물',r:'마 13:44',d:'밭에서 보물을 발견한 사람이 기뻐하며 모든 것을 팔아 그 밭을 샀어요.',m:'하늘의 왕국은 모든 것을 걸 만큼 귀해요.'},
+ {t:'값진 진주',r:'마 13:45-46',d:'좋은 진주를 구하던 상인이 매우 값진 진주 하나를 발견하고 모든 것을 팔아 샀어요.',m:'예수님과 그분의 왕국은 무엇과도 바꿀 수 없어요.'},
+ {t:'바다에 던진 그물',r:'마 13:47',al:'마 13:47-50',d:'그물에 각종 물고기가 모이면 좋은 것은 그릇에 담고 나쁜 것은 버려요.',m:'세상 끝에 천사들이 의인들 가운데서 악인들을 갈라낼 거예요.'},
+ {t:'스스로 자라는 씨',r:'막 4:26-27',d:'씨를 뿌린 사람이 자고 일어나는 동안 씨가 스스로 자라요.',m:'말씀을 자라게 하시는 분은 하나님이세요.'},
+ {t:'빚진 두 사람',r:'눅 7:41-42',d:'오백 데나리온 빚진 사람과 오십 데나리온 빚진 사람을 주인이 모두 탕감해 주었어요.',m:'많이 용서받은 줄 아는 사람이 많이 사랑해요.'},
+ {t:'선한 사마리아 사람',r:'눅 10:33',al:'눅 10:30-37',d:'강도 만난 사람을 제사장과 레위인은 지나쳤지만, 사마리아 사람이 불쌍히 여겨 돌보았어요.',m:'누가 내 이웃이냐가 아니라, 내가 이웃이 되어 주는 거예요.'},
+ {t:'한밤중에 찾아온 친구',r:'눅 11:9',al:'눅 11:5-10',d:'한밤중에 빵을 빌리러 온 친구가 끈질기게 구하자 결국 얻었어요.',m:'구하라, 찾으라, 두드리라. 하나님께 끈기 있게 기도해요.'},
+ {t:'어리석은 부자',r:'눅 12:20',al:'눅 12:16-21',d:'곳간을 크게 짓고 쉬려던 부자에게 하나님께서 오늘 밤 네 혼을 요구하리라고 하셨어요.',m:'하나님께 대해 부요하지 않으면 모든 것이 헛되어요.'},
+ {t:'깨어 있는 종',r:'눅 12:37',al:'눅 12:35-40',d:'주인이 돌아왔을 때 깨어 있는 종들은 복이 있어요.',m:'주님은 생각하지 않은 때에 오세요. 늘 준비해요.'},
+ {t:'열매 없는 무화과나무',r:'눅 13:6',al:'눅 13:6-9',d:'삼 년 동안 열매가 없는 나무를 베려 하자, 포도원지기가 한 해만 더 기다려 달라고 했어요.',m:'하나님은 오래 참으시며 회개할 기회를 주세요.'},
+ {t:'큰 만찬',r:'눅 14:16',al:'눅 14:16-24',d:'초대받은 사람들이 핑계를 대자, 주인이 가난한 사람들과 길가의 사람들을 불러 집을 채웠어요.',m:'하나님은 모든 사람을 은혜의 잔치에 부르세요.'},
+ {t:'망대를 세우는 사람',r:'눅 14:28',al:'눅 14:28-33',d:'망대를 세우려는 사람은 먼저 앉아서 비용을 계산해요.',m:'예수님의 제자가 되는 길을 진지하게 생각해야 해요.'},
+ {t:'잃어버린 양',r:'눅 15:4',al:'마 18:12-14',d:'백 마리 중 한 마리를 잃은 목자가 아흔아홉 마리를 두고 찾아 나섰어요.',m:'죄인 하나가 회개하면 하늘에 큰 기쁨이 있어요.'},
+ {t:'잃어버린 드라크마',r:'눅 15:8',d:'드라크마 열 개 중 하나를 잃은 여자가 등잔불을 켜고 집을 쓸어 찾았어요.',m:'하나님은 잃어버린 한 사람을 끝까지 찾으세요.'},
+ {t:'돌아온 아들',r:'눅 15:20',al:'눅 15:11-32',d:'재산을 탕진하고 돌아온 아들을 아버지가 멀리서 보고 달려가 끌어안았어요.',m:'아버지 하나님은 돌아오는 죄인을 기쁘게 맞아 주세요.'},
+ {t:'불의한 청지기',r:'눅 16:8',al:'눅 16:1-13',d:'해고될 청지기가 앞날을 위해 지혜롭게 행동했어요.',m:'이 세상의 재물을 영원을 위해 지혜롭게 쓰라는 가르침이에요.'},
+ {t:'무익한 종',r:'눅 17:10',al:'눅 17:7-10',d:'종은 명령받은 일을 다 하고도 우리는 마땅히 할 일을 했을 뿐이라고 말해요.',m:'섬김은 자랑할 것이 아니라 마땅히 할 일이에요.'},
+ {t:'끈질긴 과부',r:'눅 18:7',al:'눅 18:1-8',d:'불의한 재판관도 끈질기게 찾아오는 과부의 원한을 풀어 주었어요.',m:'항상 기도하고 낙심하지 말아요. 하나님은 반드시 응답하세요.'},
+ {t:'바리새인과 세리',r:'눅 18:13-14',al:'눅 18:9-14',d:'자기 의를 자랑한 바리새인이 아니라, 죄인인 나를 불쌍히 여겨 달라고 가슴을 친 세리가 의롭다 인정받았어요.',m:'구원은 내 의가 아니라 하나님의 긍휼로 받아요.'},
+ {t:'포도원의 일꾼들',r:'마 20:16',al:'마 20:1-16',d:'아침부터 일한 사람과 저녁에 온 사람이 똑같은 품삯을 받았어요.',m:'하나님의 은혜는 공로가 아니라 주인의 선하심에 달려 있어요.'},
+ {t:'두 아들',r:'마 21:28',al:'마 21:28-32',d:'가겠다고 하고 안 간 아들과, 안 가겠다고 했다가 뉘우치고 간 아들이 있었어요.',m:'말보다 뉘우치고 순종하는 것이 중요해요.'},
+ {t:'악한 농부들',r:'마 21:42',al:'마 21:33-46',d:'포도원 농부들이 주인이 보낸 종들과 마지막에 보낸 아들까지 죽였어요.',m:'하나님께서 보내신 아들 예수님을 사람들이 버렸지만, 그분이 모퉁이의 머릿돌이 되셨어요.'},
+ {t:'왕의 아들의 혼인 잔치',r:'마 22:2',al:'마 22:1-14',d:'초대받은 사람들이 거절하자 왕이 길에서 만나는 사람들을 불렀어요. 그런데 결혼식 예복을 입지 않은 사람은 쫓겨났어요.',m:'잔치에 들어가려면 왕이 주시는 옷이 필요해요. 많은 성경 교사들은 이것을 예수님이 주시는 의의 옷으로 봐요.',v:'마 22:11'},
+ {t:'용서하지 않는 종',r:'마 18:33',al:'마 18:23-35',d:'만 달란트를 탕감받은 종이 백 데나리온 빚진 동료를 용서하지 않았어요.',m:'큰 용서를 받은 사람은 남을 용서해야 해요.'},
+ {t:'무화과나무의 교훈',r:'마 24:32',al:'막 13:28-29, 눅 21:29-31',d:'무화과나무 가지가 연하고 잎을 내면 여름이 가까운 줄 알아요.',m:'마지막 때의 징조를 보면 주님의 오심이 가까운 줄 알아야 해요.'},
+ {t:'열 처녀',r:'마 25:13',al:'마 25:1-13',d:'신랑을 기다리던 열 처녀 중 기름을 준비한 다섯만 혼인 잔치에 들어갔어요.',m:'깨어 있으라. 주님이 오시는 날과 시각을 알지 못해요.'},
+ {t:'달란트',r:'마 25:21',al:'마 25:14-30',d:'주인이 맡긴 달란트로 남긴 종들은 칭찬받았지만, 땅에 묻어 둔 종은 꾸중을 들었어요.',m:'하나님께서 맡기신 것을 신실하게 쓰라는 가르침이에요.'},
+ {t:'므나',r:'눅 19:13',al:'눅 19:11-27',d:'귀인이 종 열 명에게 한 므나씩 맡기며 내가 올 때까지 관리하라고 했어요.',m:'주님이 다시 오실 때까지 맡기신 일에 충성해요.'},
+ {t:'양과 염소',r:'마 25:32',al:'마 25:31-46',d:'인자가 영광 중에 오실 때 모든 민족을 목자가 양과 염소를 가르듯 나누실 거예요.',m:'지극히 작은 자에게 한 것이 곧 주님께 한 것이에요.'},
+ {t:'선한 목자',r:'요 10:11',al:'요 10:1-18',d:'선한 목자는 양들을 위해 자기 생명을 주어요. 양들은 목자의 음성을 알아요.',m:'예수님은 우리를 위해 생명을 주신 선한 목자세요.'}
+];
+
+const MCAT={'':'전체','병':'병 고침','마귀':'마귀를 쫓아내심','자연':'자연을 다스리심','살림':'죽은 자를 살리심','기타':'그 밖에'};
+function drawMir(c){$('mirF').innerHTML=Object.keys(MCAT).map(k=>'<button type="button" data-mc="'+k+'" aria-pressed="'+(k===c)+'">'+MCAT[k]+' '+(k?MIR.filter(m=>m.c===k).length:MIR.length)+'</button>').join('');
+ $('mirBox').innerHTML=MIR.map((m,i)=>[m,i]).filter(([m])=>!c||m.c===c).map(([m,i])=>'<div class="mc"><div class="mh"><span class="tno">'+(i+1)+'</span><b>'+esc(m.t)+'</b><span class="cat '+m.c+'">'+MCAT[m.c]+'</span></div><div class="mw">📍 '+esc(m.w)+'</div><p>'+esc(m.d)+'</p><div class="vrow"><button type="button" class="er" data-r="'+m.r+'">'+esc(m.r)+'</button>'+(m.al?'<span class="al">함께 보기: '+esc(m.al)+'</span>':'')+'</div></div>').join('')}
+function drawPar(){$('parBox').innerHTML=PAR.map((p,i)=>'<div class="mc"><div class="mh"><span class="tno">'+(i+1)+'</span><b>'+esc(p.t)+'</b></div><p>'+esc(p.d)+'</p><p class="pm">💡 '+esc(p.m)+'</p><div class="vrow"><button type="button" class="er" data-r="'+p.r+'">'+esc(p.r)+'</button>'+(p.v?'<button type="button" class="er" data-r="'+p.v+'">'+esc(p.v)+'</button>':'')+(p.al?'<span class="al">함께 보기: '+esc(p.al)+'</span>':'')+'</div></div>').join('')}
+$('mirF').onclick=e=>{const b=e.target.closest('[data-mc]');if(b)drawMir(b.dataset.mc)};
+$('mirBox').onclick=e=>{const r=e.target.closest('.er');if(r)showVerse(r,r.closest('.mc'))};
+$('parBox').onclick=e=>{const r=e.target.closest('.er');if(r)showVerse(r,r.closest('.mc'))};
 
 }
 </script>
