@@ -249,8 +249,8 @@ form.add .primary{grid-column:1/-1}
 .wlk{display:flex;gap:8px;flex-wrap:wrap}
 .wlk a{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;background:#03c75a;color:#fff;font-weight:700;text-decoration:none}
 .wgrp{margin:18px 0 6px;font-weight:700;color:var(--ink)}
-.btabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:var(--wine2);padding:5px;border-radius:14px;margin-bottom:14px}
-.btabs button{flex:1;min-height:42px;border:0;border-radius:10px;background:none;font-size:15px;font-weight:600;color:var(--soft);padding:0 4px}
+.btabs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;background:var(--wine2);padding:5px;border-radius:14px;margin-bottom:14px}
+.btabs button{flex:1;min-height:42px;border:0;border-radius:10px;background:none;font-size:14px;font-weight:600;color:var(--soft);padding:0 4px}
 .btabs button[aria-pressed=true]{background:var(--card);color:var(--hi);box-shadow:0 1px 4px rgb(0 0 0/.1)}
 .wback{min-height:40px;font-size:14px;padding:0 14px;margin:0 0 10px}
 .tcard{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:10px}
@@ -306,6 +306,25 @@ form.add .primary{grid-column:1/-1}
 .mc .pm{background:var(--wine2);border-radius:10px;padding:8px 10px}
 .mc .al{font-size:12px;color:var(--soft)}
 .mc .vt{margin-top:8px;background:#fffaf0;border-left:4px solid #d4a017;border-radius:0 10px 10px 0;padding:8px 10px;font-size:14px;line-height:1.65;color:#3a2a20}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pgi{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;text-align:left;min-height:0}
+.pgi .th{aspect-ratio:2/3;width:100%;background:#f3ead7;border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pgi img{max-width:100%;max-height:100%;display:block}
+.pgi .pn{font-size:12px;font-weight:700;color:var(--gold)}
+.pgi .pt{font-size:14px;font-weight:700;line-height:1.4;color:var(--ink)}
+.pv{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.pv .pvh{display:flex;align-items:center;gap:8px;padding:10px 12px}
+.pv .pvh b{flex:1;font-size:16px;line-height:1.4}
+.pv .pvh button{min-height:38px;padding:0 12px;font-size:14px}
+.pv .pimg{background:#f3ead7;overflow:auto}
+.pv .pimg img{display:block;width:100%;height:auto}
+.pv .pimg.zoom img{width:200%}
+.pv .pvb{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px}
+.pv .pvb .wide{grid-column:1/-1}
+.pv .pvb button,.pv .pvb a{min-height:46px;font-size:15px;display:flex;align-items:center;justify-content:center;text-decoration:none;border-radius:12px}
+.pv .pvb a{border:1px solid var(--line);color:var(--ink);background:var(--card);font-weight:600}
+.pv .pnav{display:flex;justify-content:space-between;padding:0 12px 12px;gap:8px}
+.pv .pnav button{flex:1;min-height:42px;font-size:14px}
 .cnote{font-size:13px;color:var(--soft);background:var(--card);border-radius:12px;padding:10px 12px;line-height:1.55;margin:0 0 10px}
 .clg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--soft);margin:0 0 12px}
 .clg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
@@ -418,7 +437,7 @@ i.fe{display:inline-block;width:12px;height:4px;border-radius:2px;background:var
 </section>
 
 <section class="view" id="v-words">
-  <div class="btabs" role="tablist"><button type="button" data-bt="dict" aria-pressed="true">단어 사전</button><button type="button" data-bt="chron" aria-pressed="false">연대기</button><button type="button" data-bt="map" aria-pressed="false">지도</button><button type="button" data-bt="tab" aria-pressed="false">성막</button><button type="button" data-bt="feast" aria-pressed="false">절기</button><button type="button" data-bt="apos" aria-pressed="false">제자들</button><button type="button" data-bt="proph" aria-pressed="false">예언</button><button type="button" data-bt="mir" aria-pressed="false">기적</button><button type="button" data-bt="par" aria-pressed="false">비유</button></div>
+  <div class="btabs" role="tablist"><button type="button" data-bt="dict" aria-pressed="true">사전</button><button type="button" data-bt="chron" aria-pressed="false">연대기</button><button type="button" data-bt="map" aria-pressed="false">지도</button><button type="button" data-bt="tab" aria-pressed="false">성막</button><button type="button" data-bt="feast" aria-pressed="false">절기</button><button type="button" data-bt="apos" aria-pressed="false">제자들</button><button type="button" data-bt="proph" aria-pressed="false">예언</button><button type="button" data-bt="mir" aria-pressed="false">기적</button><button type="button" data-bt="par" aria-pressed="false">비유</button><button type="button" data-bt="pic" aria-pressed="false">그림</button></div>
   <div id="bt-dict">
   <h2>성경 단어 사전</h2>
   <p class="wlead">성경의 단어를 찾아보세요. 한글, 한자, 영어로 찾을 수 있어요. 뜻풀이와 원어, 그리고 성경 전체에서 그 단어가 나오는 구절을 보여 드려요.</p>
@@ -467,6 +486,11 @@ i.fe{display:inline-block;width:12px;height:4px;border-radius:2px;background:var
     <h2>예수님의 비유</h2>
     <p class="wlead">예수님은 하늘의 왕국을 땅의 이야기로 가르치셨어요. 이야기와 그 뜻을 함께 보세요.</p>
     <div id="parBox"></div>
+  </div>
+  <div id="bt-pic" hidden>
+    <h2>그림으로 보는 성경 진리</h2>
+    <p class="wlead">한 장의 그림으로 성경의 진리를 한눈에 보세요. 그림을 누르면 크게 보고, 카카오톡으로 보낼 수도 있어요.</p>
+    <div id="picBox"></div>
   </div>
   <div id="bt-apos" hidden>
     <h2>예수님 제자들의 죽음</h2>
@@ -2143,7 +2167,7 @@ const refName=r=>{const i=r.lastIndexOf(' ');const b=BKA.indexOf(r.slice(0,i));r
 async function showVerse(btn,host){const ex=host.querySelector('.vt');if(ex&&ex.dataset.r===btn.dataset.r){ex.remove();return}if(ex)ex.remove();
  const d=document.createElement('div');d.className='vt';d.dataset.r=btn.dataset.r;d.textContent='말씀을 불러오는 중…';host.appendChild(d);
  try{const t=await verseOf(btn.dataset.r);d.textContent=t?'"'+t+'" ('+refName(btn.dataset.r)+')':'본문을 찾지 못했어요.'}catch(e){d.textContent='본문을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'}}
-function btab(k){['dict','chron','map','tab','feast','apos','proph','mir','par'].forEach(x=>{$('bt-'+x).hidden=x!==k;document.querySelector('[data-bt="'+x+'"]').setAttribute('aria-pressed',x===k)});if(k==='map'&&!$('mapBox').innerHTML)drawMap(MAPS[0].id);if(k==='tab'&&!$('tabBox').innerHTML)drawTab();if(k==='feast'&&!$('feastBox').innerHTML)drawFeast();if(k==='apos'&&!$('aposBox').innerHTML)drawApos();if(k==='proph'&&!$('prophBox').innerHTML)drawProph();if(k==='mir'&&!$('mirBox').innerHTML)drawMir('');if(k==='par'&&!$('parBox').innerHTML)drawPar()}
+function btab(k){['dict','chron','map','tab','feast','apos','proph','mir','par','pic'].forEach(x=>{$('bt-'+x).hidden=x!==k;document.querySelector('[data-bt="'+x+'"]').setAttribute('aria-pressed',x===k)});if(k==='map'&&!$('mapBox').innerHTML)drawMap(MAPS[0].id);if(k==='tab'&&!$('tabBox').innerHTML)drawTab();if(k==='feast'&&!$('feastBox').innerHTML)drawFeast();if(k==='apos'&&!$('aposBox').innerHTML)drawApos();if(k==='proph'&&!$('prophBox').innerHTML)drawProph();if(k==='mir'&&!$('mirBox').innerHTML)drawMir('');if(k==='par'&&!$('parBox').innerHTML)drawPar();if(k==='pic'&&!$('picBox').innerHTML)drawPics()}
 document.querySelector('.btabs').onclick=e=>{const b=e.target.closest('[data-bt]');if(b)btab(b.dataset.bt)};
 function drawChron(){const wn=new Set(WD.map(m=>m.w));
  $('chronL').innerHTML=CHRON.map((c,i)=>'<div class="ce g'+c.g+'"><div class="rail"><i></i>'+(i<CHRON.length-1?'<b></b>':'')+'</div><div class="box"><button type="button" class="hd" data-ci="'+i+'" aria-expanded="'+(i===0)+'"><span class="yr">'+esc(c.y)+'</span><span class="nm">'+esc(c.n)+'</span><span class="sb">'+esc(c.s)+' · 사건 '+c.ev.length+'개</span></button><div class="dt"'+(i?' hidden':'')+'>'+(c.nt?'<p class="cnt">'+esc(c.nt)+'</p>':'')+
@@ -2439,6 +2463,27 @@ function drawPar(){$('parBox').innerHTML=PAR.map((p,i)=>'<div class="mc"><div cl
 $('mirF').onclick=e=>{const b=e.target.closest('[data-mc]');if(b)drawMir(b.dataset.mc)};
 $('mirBox').onclick=e=>{const r=e.target.closest('.er');if(r)showVerse(r,r.closest('.mc'))};
 $('parBox').onclick=e=>{const r=e.target.closest('.er');if(r)showVerse(r,r.closest('.mc'))};
+
+
+const PICS=[['①','흠 없는 제물이 나 대신 죽었습니다','레위기 4장 속죄제',1],['②','예수님이 나 대신 죽으셨습니다','모형에서 실체로',2],['③','이것이 하나님의 은혜의 복음입니다','고린도전서 15:1-4',3],['④','죽으면 끝이 아닙니다','인생의 길',4],['⑤','에덴에서 무슨 일이 있었을까요?','죄와 사망이 들어옴',5],['⑥','그림자에서 실체로','대속죄일 (레위기 16장)',6],['⑦','한 사람 아담,한 분 예수 그리스도','고린도전서 15:22',7],['⑧','하늘과 땅,그리고 사람','하나님께서 하신 일',8],['⑨','신약성경,누구에게 주신 복음인가?','신약성경의 구성',9],['⑩','다니엘의 70이레','다니엘 9:24-27',10],['⑪','주의 명절들로 본 하나님의 경륜','레위기 23장',11],['⑫-1','성경은 과연 어떤 책인가?','① 사실로 보는 성경',12],['⑫-2','성경은 과연 어떤 책인가?','② 말씀이 말하는 성경',13],['⑬-1','구약의 그림자,신약의 실체','① 어린양의 길',14],['⑬-2','구약의 그림자,신약의 실체','② 구원과 생명의 그림자',15],['⑬-3','구약의 그림자,신약의 실체','③ 사람으로 본 예수님',16],['⑭','원 창조 - 재 창조 - 새 창조','창세기 1:1-2',17],['⑮','옆구리에서 나온 신부','첫 아담과 마지막 아담',18],['⑯','땅의 성막에서 하늘 성막으로','그리스도의 피는 단 한 번',19],['⑱','죄(sin)와 죄들(sins)','뿌리와 열매',20],['⑲','내 안의 두 본성','새 사람과 옛 사람',21],['⑳','죄와 죄들에서 해방','피로 씻기고,뿌리는 잘림',22],['㉑','새 사람의 승리 비결','성령 안에서 새 사람을 기름',23],['㉒','삼위일체','한 하나님,세 위격',24],['㉓','사람의 구성','영과 혼과 몸',25],['㉔','믿음이란?','믿음의 말씀을 받아들임',26]];
+const picSrc=(i,s)=>'pics/g'+String(PICS[i][3]).padStart(2,'0')+(s?'s':'')+'.jpg';
+function drawPics(){$('picBox').innerHTML='<div class="pgrid">'+PICS.map((p,i)=>'<button type="button" class="pgi" data-pi="'+i+'"><span class="th"><img src="'+picSrc(i,1)+'" alt="" loading="lazy"></span><span class="pn">그림으로 보는 성경 진리 '+p[0]+'</span><span class="pt">'+esc(p[1])+'</span></button>').join('')+'</div>'}
+let picCur=0;
+function showPic(i){picCur=i;const p=PICS[i];
+ $('picBox').innerHTML='<div class="pv"><div class="pvh"><button type="button" class="ghost" id="pBack">← 목록</button><b>'+p[0]+' '+esc(p[1])+'</b></div><div class="pimg" id="pImg"><img src="'+picSrc(i)+'" alt="'+esc(p[1])+'"></div>'+
+ '<div class="pvb"><button type="button" class="primary wide" id="pShare">카카오톡으로 그림 보내기</button><button type="button" class="ghost" id="pZoom">크게 보기</button><a href="'+picSrc(i)+'" download="'+p[0]+'_'+p[1].replace(/[^가-힣A-Za-z0-9 ]/g,'')+'.jpg">그림 저장</a></div>'+
+ '<div class="pnav"><button type="button" class="ghost" id="pPrev"'+(i?'':' disabled')+'>◀ 이전 그림</button><button type="button" class="ghost" id="pNext"'+(i<PICS.length-1?'':' disabled')+'>다음 그림 ▶</button></div></div>';
+ $('bt-pic').scrollIntoView({behavior:'smooth'})}
+async function sharePic(){const p=PICS[picCur],url=new URL(picSrc(picCur),location.href).href,txt='그림으로 보는 성경 진리 '+p[0]+' '+p[1];
+ try{const b=await (await fetch(picSrc(picCur))).blob();const f=new File([b],'성경진리_'+p[0]+'.jpg',{type:'image/jpeg'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
+ try{if(navigator.share){await navigator.share({title:txt,text:txt,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(txt+'\n'+url);toast('그림 주소를 복사했어요. 카카오톡에 붙여 넣어 보내세요.')}catch(e){toast('이 화면에서는 보내기를 할 수 없어요. 그림 저장 후 보내 주세요.')}}
+$('picBox').onclick=e=>{const g=e.target.closest('[data-pi]');if(g){showPic(+g.dataset.pi);return}
+ const id=e.target.id;if(id==='pBack'){drawPics();$('bt-pic').scrollIntoView();return}
+ if(id==='pPrev'&&picCur>0)showPic(picCur-1);if(id==='pNext'&&picCur<PICS.length-1)showPic(picCur+1);
+ if(id==='pShare')sharePic();
+ if(id==='pZoom'){const w=$('pImg');w.classList.toggle('zoom');e.target.textContent=w.classList.contains('zoom')?'원래 크기':'크게 보기'}};
 
 }
 </script>
