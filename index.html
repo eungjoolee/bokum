@@ -252,6 +252,38 @@ form.add .primary{grid-column:1/-1}
 .btabs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;background:var(--wine2);padding:5px;border-radius:14px;margin-bottom:14px}
 .btabs button{flex:1;min-height:42px;border:0;border-radius:10px;background:none;font-size:14px;font-weight:600;color:var(--soft);padding:0 4px}
 .btabs button[aria-pressed=true]{background:var(--card);color:var(--hi);box-shadow:0 1px 4px rgb(0 0 0/.1)}
+.btabs .bread{grid-column:1/-1;font-size:16px;min-height:48px}
+.btabs .bread small{font-weight:500;font-size:12px;opacity:.75;margin-left:4px}
+.rtop{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.rtr{display:flex;gap:4px;flex:1;background:var(--wine2);padding:4px;border-radius:12px}
+.rtr button{flex:1;min-height:40px;border:0;border-radius:9px;background:none;font-size:14px;font-weight:700;color:var(--soft)}
+.rtr button[aria-pressed=true]{background:var(--wine);color:#fff}
+.rfs{display:flex;gap:4px}.rfs button{min-height:40px;min-width:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:14px;font-weight:700;color:inherit}
+.rhint{font-size:13px;color:var(--soft);margin:0 0 10px}
+.rnav{display:grid;grid-template-columns:2fr 1fr;gap:6px;margin-bottom:8px}
+.rnav select,.rsopt select{min-height:46px;font-size:16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:inherit;padding:0 10px}
+.rgo{display:flex;gap:6px;margin-bottom:8px}.rgo input{flex:1;min-width:0}.rgo button{flex:none}
+.rsopt{display:flex;align-items:center;gap:8px;margin:-2px 0 8px;font-size:14px;color:var(--soft)}.rsopt select{min-height:40px;font-size:14px}
+.rbody{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 8px;margin:6px 0 10px;--rf:17px}
+.rbody h3{margin:0 0 10px;font-size:19px;color:var(--hi)}
+.rv{padding:7px 6px;border-radius:10px;line-height:1.75;font-size:var(--rf);cursor:pointer;scroll-margin-top:90px}
+.rv .n{font-size:.72em;font-weight:800;color:var(--gold);margin-right:5px;vertical-align:.12em}
+.rv.sel{background:rgb(200 160 60/.18)}.rv.hit{background:rgb(200 160 60/.32);transition:background 2s}
+.rv .tl{display:block;font-size:11px;font-weight:800;color:var(--soft);letter-spacing:.02em;margin-top:2px}
+.rv .tt+.tl{margin-top:6px}
+.rv .tt.k{font-family:Georgia,serif}.rv .tt.none{color:var(--soft);font-style:italic}
+.rpn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.rpn button{min-height:46px;font-size:15px}
+.rbar{position:fixed;left:10px;right:10px;bottom:calc(74px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;z-index:30;background:var(--card);border:1px solid var(--line);box-shadow:0 6px 20px rgb(0 0 0/.18);border-radius:14px;padding:8px;display:flex;align-items:center;gap:6px}
+.rbar[hidden]{display:none}.rbar span{flex:1;font-size:14px;font-weight:700;padding-left:4px}
+.rbar button{min-height:42px;padding:0 14px;border-radius:10px;border:0;font-size:15px;font-weight:700}
+.rbar #rCopy,.rbar #rX{background:var(--wine2);color:inherit}
+.rres{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}
+.rres .rc{font-size:14px;margin-bottom:8px}.rres .rc b{color:var(--hi)}
+.rres button.rr{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 2px;font-size:15px;line-height:1.6;color:inherit}
+.rres button.rr b{display:block;font-size:13px;color:var(--wine)}
+.rres mark{background:rgb(240 200 80/.55);color:inherit;border-radius:3px}
+.rres .rclose{float:right;min-height:32px;font-size:13px;padding:0 10px}
+.rsrc{font-size:11px;color:var(--soft);text-align:center;margin:4px 0 6px}
 .wback{min-height:40px;font-size:14px;padding:0 14px;margin:0 0 10px}
 .tcard{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:10px}
 .tsvg{display:block;width:100%;height:auto}
@@ -437,8 +469,24 @@ i.fe{display:inline-block;width:12px;height:4px;border-radius:2px;background:var
 </section>
 
 <section class="view" id="v-words">
-  <div class="btabs" role="tablist"><button type="button" data-bt="dict" aria-pressed="true">사전</button><button type="button" data-bt="chron" aria-pressed="false">연대기</button><button type="button" data-bt="map" aria-pressed="false">지도</button><button type="button" data-bt="tab" aria-pressed="false">성막</button><button type="button" data-bt="feast" aria-pressed="false">절기</button><button type="button" data-bt="apos" aria-pressed="false">제자들</button><button type="button" data-bt="proph" aria-pressed="false">예언</button><button type="button" data-bt="mir" aria-pressed="false">기적</button><button type="button" data-bt="par" aria-pressed="false">비유</button><button type="button" data-bt="pic" aria-pressed="false">그림</button></div>
-  <div id="bt-dict">
+  <div class="btabs" role="tablist"><button type="button" data-bt="read" aria-pressed="true" class="bread">📖 성경 읽기 <small>흠정역 · 개역한글 · KJV</small></button><button type="button" data-bt="dict" aria-pressed="false">사전</button><button type="button" data-bt="chron" aria-pressed="false">연대기</button><button type="button" data-bt="map" aria-pressed="false">지도</button><button type="button" data-bt="tab" aria-pressed="false">성막</button><button type="button" data-bt="feast" aria-pressed="false">절기</button><button type="button" data-bt="apos" aria-pressed="false">제자들</button><button type="button" data-bt="proph" aria-pressed="false">예언</button><button type="button" data-bt="mir" aria-pressed="false">기적</button><button type="button" data-bt="par" aria-pressed="false">비유</button><button type="button" data-bt="pic" aria-pressed="false">그림</button></div>
+  <div id="bt-read">
+  <div class="rtop">
+   <div class="rtr" role="group" aria-label="번역본"><button type="button" data-tr="h" aria-pressed="true">흠정역</button><button type="button" data-tr="r" aria-pressed="false">개역한글</button><button type="button" data-tr="k" aria-pressed="false">KJV</button></div>
+   <div class="rfs"><button type="button" id="rFm" aria-label="글씨 작게">가−</button><button type="button" id="rFp" aria-label="글씨 크게">가+</button></div>
+  </div>
+  <p class="rhint">번역본을 여러 개 누르면 절마다 나란히 비교해 볼 수 있어요.</p>
+  <div class="rnav"><select id="rBook" aria-label="책"></select><select id="rCh" aria-label="장"></select></div>
+  <form class="rgo" id="rGo"><input id="rGoIn" placeholder="바로 가기: 요 3:16, 요한복음 3장 16절" autocomplete="off" enterkeyhint="go"><button class="primary">가기</button></form>
+  <form class="rgo" id="rSf"><input id="rSq" placeholder="성경에서 찾기: 믿음, 생명의 빵, grace" autocomplete="off" enterkeyhint="search" type="search"><button class="primary">찾기</button></form>
+  <div id="rSopt" class="rsopt" hidden><span>찾을 곳</span><select id="rSc" aria-label="찾을 범위"><option value="all">성경 전체</option><option value="ot">구약</option><option value="nt">신약</option><option value="bk">지금 보는 책</option></select></div>
+  <div id="rRes"></div>
+  <div id="rBody" class="rbody"></div>
+  <div class="rpn"><button type="button" class="ghost" id="rPrev">◀ 이전 장</button><button type="button" class="ghost" id="rNext">다음 장 ▶</button></div>
+  <div class="rbar" id="rBar" hidden><span id="rBarT"></span><button type="button" id="rCopy">복사</button><button type="button" id="rShare" class="primary">보내기</button><button type="button" id="rX" aria-label="선택 취소">✕</button></div>
+  <p class="rsrc">킹제임스 흠정역 마제스티 에디션(그리스도 예수안에) · 개역한글판(1961, 저작권 만료) · King James Version</p>
+  </div>
+  <div id="bt-dict" hidden>
   <h2>성경 단어 사전</h2>
   <p class="wlead">성경의 단어를 찾아보세요. 한글, 한자, 영어로 찾을 수 있어요. 뜻풀이와 원어, 그리고 성경 전체에서 그 단어가 나오는 구절을 보여 드려요.</p>
   <div class="wsearch"><input id="wq" type="search" placeholder="예: 구원, 은혜, grace, 福音" autocomplete="off" enterkeyhint="search"><button type="button" id="wgo" class="primary">찾기</button></div>
@@ -1523,7 +1571,7 @@ $('qSms').onclick=e=>{if(!$('qPhone').value.trim()){e.preventDefault();toast('�
 
 $('addForm').onsubmit=e=>{e.preventDefault();const n=$('pName').value.trim(),p=$('pPhone').value.trim();if(!n||!p){toast('이름과 번호를 모두 넣어 주세요.');return}people.push({n,p});save('bs_people',people);$('pName').value='';$('pPhone').value='';drawPeople();toast(n+'님을 추가했어요.')};
 $('people').onclick=e=>{const b=e.target.closest('[data-del]');if(!b)return;people.splice(+b.dataset.del,1);save('bs_people',people);drawPeople()};
-document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('nav button').forEach(x=>x.removeAttribute('aria-current'));b.setAttribute('aria-current','page');document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));scrollTo(0,0)};
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('nav button').forEach(x=>x.removeAttribute('aria-current'));b.setAttribute('aria-current','page');document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));scrollTo(0,0);const rb=document.getElementById('rBar');if(rb&&b.dataset.v!=='words')rb.hidden=true;if(b.dataset.v==='words'&&!document.getElementById('bt-read').hidden&&!document.getElementById('rBody').innerHTML)rDraw()};
 document.querySelectorAll('.sheet').forEach(s=>s.onclick=e=>{if(e.target===s)s.classList.remove('on')});
 $('vMore').onclick=()=>{let p=pool(cur).filter(x=>getX(x)!==getX(cur));if(!p.length)return;const un=p.filter(x=>!sentTo(x));if(un.length)p=un;const keep=cur.c==='오늘'?cur:null;const m=p[Math.floor(Math.random()*p.length)];open(keep?{...m,c:'오늘',t:'오늘의 메시지 (다른 말씀)'}:m)};
 $('tOpen').onclick=()=>open(todayMsg());
@@ -2167,7 +2215,83 @@ const refName=r=>{const i=r.lastIndexOf(' ');const b=BKA.indexOf(r.slice(0,i));r
 async function showVerse(btn,host){const ex=host.querySelector('.vt');if(ex&&ex.dataset.r===btn.dataset.r){ex.remove();return}if(ex)ex.remove();
  const d=document.createElement('div');d.className='vt';d.dataset.r=btn.dataset.r;d.textContent='말씀을 불러오는 중…';host.appendChild(d);
  try{const t=await verseOf(btn.dataset.r);d.textContent=t?'"'+t+'" ('+refName(btn.dataset.r)+')':'본문을 찾지 못했어요.'}catch(e){d.textContent='본문을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'}}
-function btab(k){['dict','chron','map','tab','feast','apos','proph','mir','par','pic'].forEach(x=>{$('bt-'+x).hidden=x!==k;document.querySelector('[data-bt="'+x+'"]').setAttribute('aria-pressed',x===k)});if(k==='map'&&!$('mapBox').innerHTML)drawMap(MAPS[0].id);if(k==='tab'&&!$('tabBox').innerHTML)drawTab();if(k==='feast'&&!$('feastBox').innerHTML)drawFeast();if(k==='apos'&&!$('aposBox').innerHTML)drawApos();if(k==='proph'&&!$('prophBox').innerHTML)drawProph();if(k==='mir'&&!$('mirBox').innerHTML)drawMir('');if(k==='par'&&!$('parBox').innerHTML)drawPar();if(k==='pic'&&!$('picBox').innerHTML)drawPics()}
+function btab(k){['read','dict','chron','map','tab','feast','apos','proph','mir','par','pic'].forEach(x=>{$('bt-'+x).hidden=x!==k;document.querySelector('[data-bt="'+x+'"]').setAttribute('aria-pressed',x===k)});if(k==='map'&&!$('mapBox').innerHTML)drawMap(MAPS[0].id);if(k==='tab'&&!$('tabBox').innerHTML)drawTab();if(k==='feast'&&!$('feastBox').innerHTML)drawFeast();if(k==='apos'&&!$('aposBox').innerHTML)drawApos();if(k==='proph'&&!$('prophBox').innerHTML)drawProph();if(k==='mir'&&!$('mirBox').innerHTML)drawMir('');if(k==='par'&&!$('parBox').innerHTML)drawPar();if(k==='pic'&&!$('picBox').innerHTML)drawPics();if(k==='read'&&!$('rBody').innerHTML)rDraw();if(k!=='read')$('rBar').hidden=true}
+
+/* ===== 성경 읽기 ===== */
+const RT={h:'흠정역',r:'개역한글',k:'KJV'};
+const RS=load('bkRead',{b:42,c:3,tr:['h'],f:17});
+let RIDX=null;
+function rChN(b){const L=BT.h;let m=0;const p=BKA[b]+' ';for(const [r] of L)if(r.startsWith(p)){const c=+r.slice(p.length).split(':')[0];if(c>m)m=c}return m}
+async function rIndex(){if(RIDX)return RIDX;const L=await loadBT('h');RIDX={};L.forEach(([r],i)=>{const k=r.slice(0,r.indexOf(':'));if(!(k in RIDX))RIDX[k]=i});return RIDX}
+const rUnit=b=>BKA[b]==='시'?'편':'장';
+function rFill(){const bs=$('rBook');if(!bs.options.length)bs.innerHTML='<optgroup label="구약">'+BKF.slice(0,39).map((n,i)=>'<option value="'+i+'">'+n+'</option>').join('')+'</optgroup><optgroup label="신약">'+BKF.slice(39).map((n,i)=>'<option value="'+(i+39)+'">'+n+'</option>').join('')+'</optgroup>';
+ bs.value=RS.b;const n=rChN(RS.b);$('rCh').innerHTML=Array.from({length:n},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+rUnit(RS.b)+'</option>').join('');$('rCh').value=RS.c}
+async function rDraw(hv){const body=$('rBody');body.style.setProperty('--rf',RS.f+'px');
+ document.querySelectorAll('.rtr button').forEach(x=>x.setAttribute('aria-pressed',RS.tr.includes(x.dataset.tr)));
+ body.innerHTML='<div class="wload">말씀을 불러오는 중…</div>';
+ let T;try{T={};for(const t of ['h',...RS.tr])T[t]=await loadBT(t);await rIndex()}catch(e){body.innerHTML='<div class="wnone">성경 본문을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</div>';return}
+ rFill();rClear();
+ const pre=BKA[RS.b]+' '+RS.c+':';const vs=[];
+ for(let i=RIDX[BKA[RS.b]+' '+RS.c]??-1;i>=0&&i<T.h.length&&T.h[i][0].startsWith(pre);i++)vs.push(+T.h[i][0].slice(pre.length));
+ const maps={};RS.tr.forEach(t=>{if(t!=='h'){maps[t]=new Map();const L=T[t];let i=L.findIndex(x=>x[0].startsWith(pre));for(;i>=0&&i<L.length&&L[i][0].startsWith(pre);i++)maps[t].set(L[i][0],L[i][1])}});
+ const hm=new Map();for(let i=RIDX[BKA[RS.b]+' '+RS.c];i<T.h.length&&T.h[i][0].startsWith(pre);i++)hm.set(T.h[i][0],T.h[i][1]);maps.h=hm;
+ // 개역한글에만 있는 절(예: 아 6:14)도 보이게
+ RS.tr.forEach(t=>maps[t].forEach((_,r)=>{const v=+r.slice(pre.length);if(!vs.includes(v))vs.push(v)}));vs.sort((a,b)=>a-b);
+ const multi=RS.tr.length>1;
+ body.innerHTML='<h3>'+BKF[RS.b]+' '+RS.c+rUnit(RS.b)+'</h3>'+vs.map(v=>{const r=pre+v;
+  return '<div class="rv" data-v="'+v+'" id="rv'+v+'"><span class="n">'+v+'</span>'+RS.tr.map(t=>{const x=maps[t].get(r);return (multi?'<span class="tl">'+RT[t]+'</span>':'')+'<span class="tt '+t+(x?'':' none')+'">'+(x?esc(x):'(이 번역본에는 이 절이 없어요)')+'</span>'}).join(multi?'':' ')+'</div>'}).join('');
+ save('bkRead',RS);
+ $('rPrev').disabled=RS.b===0&&RS.c===1;$('rNext').disabled=RS.b===65&&RS.c===rChN(65);
+ if(hv){const el=$('rv'+hv);if(el){el.classList.add('hit');el.scrollIntoView({block:'start'});setTimeout(()=>el.classList.remove('hit'),1800)}}}
+function rGoTo(b,c,v){RS.b=b;RS.c=c;rDraw(v);if(!v)$('rBook').scrollIntoView({block:'start'})}
+function rParse(q){q=q.replace(/\s+/g,' ').trim();if(!q)return null;
+ let best=-1,len=0;const qn=q.replace(/ /g,'');
+ BKF.forEach((n,i)=>{[n,BKA[i],n.replace('기상','상').replace('기하','하')].forEach(x=>{if(qn.startsWith(x)&&x.length>len){best=i;len=x.length}})});
+ if(best<0)return null;const rest=qn.slice(len).replace(/[장편절]/g,' ').replace(/:/g,' ').trim();const nums=rest.split(/\s+/).filter(Boolean).map(Number);
+ if(nums.some(isNaN))return null;const c=nums[0]||1,v=nums[1]||0;if(c<1||c>rChN(best))return null;return {b:best,c,v}}
+let rSel=new Set();
+function rClear(){rSel.clear();$('rBar').hidden=true}
+function rSelTxt(){const vs=[...rSel].sort((a,b)=>a-b);const rng=vs.length>1&&vs[vs.length-1]-vs[0]===vs.length-1?vs[0]+'-'+vs[vs.length-1]:vs.join(',');
+ const ref=BKF[RS.b]+' '+RS.c+':'+rng;const t1=RS.tr[0];
+ const L=BT[t1];const txt=vs.map(v=>{const r=BKA[RS.b]+' '+RS.c+':'+v;const x=L.find(y=>y[0]===r);return x?x[1]:''}).filter(Boolean).join(' ');
+ return {ref,txt:'"'+txt+'" ('+ref+', '+(t1==='h'?'킹제임스 흠정역':RT[t1])+')'}}
+$('rBody').onclick=e=>{const d=e.target.closest('.rv');if(!d)return;const v=+d.dataset.v;if(rSel.has(v)){rSel.delete(v);d.classList.remove('sel')}else{rSel.add(v);d.classList.add('sel')}
+ if(!rSel.size){$('rBar').hidden=true;return}$('rBar').hidden=false;$('rBarT').textContent=rSelTxt().ref};
+$('rX').onclick=()=>{document.querySelectorAll('.rv.sel').forEach(x=>x.classList.remove('sel'));rClear()};
+$('rCopy').onclick=async()=>{const {txt}=rSelTxt();try{await navigator.clipboard.writeText(txt);toast('말씀을 복사했어요')}catch(e){toast('복사하지 못했어요')}};
+$('rShare').onclick=async()=>{const {txt}=rSelTxt();try{if(navigator.share){await navigator.share({text:txt});return}}catch(e){if(e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(txt);toast('복사했어요. 카카오톡에 붙여 넣어 보내세요')}catch(e){toast('보내지 못했어요')}};
+document.querySelector('.rtr').onclick=e=>{const b=e.target.closest('[data-tr]');if(!b)return;const t=b.dataset.tr;
+ if(RS.tr.includes(t)){if(RS.tr.length===1)return;RS.tr=RS.tr.filter(x=>x!==t)}else{RS.tr=['h','r','k'].filter(x=>x===t||RS.tr.includes(x))}rDraw()};
+$('rFm').onclick=()=>{RS.f=Math.max(14,RS.f-1);$('rBody').style.setProperty('--rf',RS.f+'px');save('bkRead',RS)};
+$('rFp').onclick=()=>{RS.f=Math.min(26,RS.f+1);$('rBody').style.setProperty('--rf',RS.f+'px');save('bkRead',RS)};
+$('rBook').onchange=()=>{RS.b=+$('rBook').value;RS.c=1;rDraw()};
+$('rCh').onchange=()=>{RS.c=+$('rCh').value;rDraw()};
+$('rPrev').onclick=()=>{if(RS.c>1)rGoTo(RS.b,RS.c-1);else if(RS.b>0)rGoTo(RS.b-1,rChN(RS.b-1))};
+$('rNext').onclick=()=>{if(RS.c<rChN(RS.b))rGoTo(RS.b,RS.c+1);else if(RS.b<65)rGoTo(RS.b+1,1)};
+$('rGo').onsubmit=async e=>{e.preventDefault();await loadBT('h');const p=rParse($('rGoIn').value);if(!p){toast('예: 요 3:16, 요한복음 3장 16절, 시 23');return}$('rGoIn').blur();$('rRes').innerHTML='';$('rSopt').hidden=true;rGoTo(p.b,p.c,p.v)};
+let rHits=[],rShow=0,rQ=[],rTr='h',rSplit=false;
+$('rSf').onsubmit=async e=>{e.preventDefault();const q=$('rSq').value.trim();if(!q)return;$('rSq').blur();$('rSopt').hidden=false;rSearch()};
+$('rSc').onchange=()=>{if($('rSq').value.trim())rSearch()};
+async function rSearch(){const q=$('rSq').value.trim();const el=$('rRes');
+ rTr=isEng(q)?'k':(RS.tr.find(t=>t!=='k')||'h');
+ el.innerHTML='<div class="rres"><div class="wload">'+RT[rTr]+' 본문에서 찾는 중…</div></div>';
+ let L;try{L=await loadBT(rTr);await loadBT('h')}catch(e){el.innerHTML='<div class="rres wnone">성경 본문을 불러오지 못했어요.</div>';return}
+ const eng=rTr==='k';const sc=$('rSc').value;const ok=r=>{const b=BKA.indexOf(r.slice(0,r.lastIndexOf(' ')));return !(sc==='ot'&&b>38||sc==='nt'&&b<39||sc==='bk'&&b!==RS.b)};
+ const run=res=>{const h=[];L.forEach(([r,t],i)=>{if(ok(r)&&res.every(x=>x.test(t)))h.push(i)});return h};
+ rQ=[q.replace(/\s+/g,' ')];rSplit=false;rHits=run([eng?new RegExp('\\b'+reEsc(rQ[0]),'i'):new RegExp(reEsc(rQ[0]))]);
+ if(!rHits.length&&/\s/.test(rQ[0])){rQ=rQ[0].split(' ');rSplit=true;rHits=run(rQ.map(w=>eng?new RegExp('\\b'+reEsc(w),'i'):new RegExp(reEsc(w))))}
+ rShow=0;rRender()}
+function rRender(){const el=$('rRes');const L=BT[rTr];const eng=rTr==='k';
+ if(!rHits.length){el.innerHTML='<div class="rres"><button type="button" class="ghost rclose" id="rRc">닫기</button><div class="rc">'+RT[rTr]+' 본문에 "'+esc(rQ.join(' '))+'"이(가) 나오는 절이 없어요.</div></div>';return}
+ const hl=new RegExp('('+rQ.map(w=>reEsc(esc(w))).join('|')+')',eng?'gi':'g');
+ const ot=rHits.filter(i=>BKA.indexOf(L[i][0].slice(0,L[i][0].lastIndexOf(' ')))<39).length;
+ rShow=Math.min(rHits.length,rShow+30);
+ el.innerHTML='<div class="rres"><button type="button" class="ghost rclose" id="rRc">닫기</button><div class="rc">'+RT[rTr]+' · "'+esc(rQ.join(' '))+'"'+(rSplit?' <small>(단어가 모두 들어간 절)</small>':'')+' <b>'+rHits.length.toLocaleString()+'절</b> <small>(구약 '+ot.toLocaleString()+' · 신약 '+(rHits.length-ot).toLocaleString()+')</small></div>'+
+  rHits.slice(0,rShow).map(i=>{const [r,t]=L[i];return '<button type="button" class="rr" data-r="'+r+'"><b>'+esc(refName(r))+'</b>'+esc(t).replace(hl,'<mark>$1</mark>')+'</button>'}).join('')+
+  (rHits.length>rShow?'<button type="button" class="ghost wmore" id="rMore">30절 더 보기 ('+rShow+' / '+rHits.length+')</button>':'')+'</div>'}
+$('rRes').onclick=e=>{if(e.target.id==='rMore'){rRender();return}if(e.target.id==='rRc'){$('rRes').innerHTML='';$('rSopt').hidden=true;return}
+ const b=e.target.closest('.rr');if(!b)return;const r=b.dataset.r;const i=r.lastIndexOf(' ');const [c,v]=r.slice(i+1).split(':').map(Number);rGoTo(BKA.indexOf(r.slice(0,i)),c,v)};
 document.querySelector('.btabs').onclick=e=>{const b=e.target.closest('[data-bt]');if(b)btab(b.dataset.bt)};
 function drawChron(){const wn=new Set(WD.map(m=>m.w));
  $('chronL').innerHTML=CHRON.map((c,i)=>'<div class="ce g'+c.g+'"><div class="rail"><i></i>'+(i<CHRON.length-1?'<b></b>':'')+'</div><div class="box"><button type="button" class="hd" data-ci="'+i+'" aria-expanded="'+(i===0)+'"><span class="yr">'+esc(c.y)+'</span><span class="nm">'+esc(c.n)+'</span><span class="sb">'+esc(c.s)+' · 사건 '+c.ev.length+'개</span></button><div class="dt"'+(i?' hidden':'')+'>'+(c.nt?'<p class="cnt">'+esc(c.nt)+'</p>':'')+
