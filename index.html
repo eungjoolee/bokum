@@ -260,7 +260,7 @@ form.add .primary{grid-column:1/-1}
 .rtr button[aria-pressed=true]{background:var(--wine);color:#fff}
 .rfs{display:flex;gap:4px}.rfs button{min-height:40px;min-width:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:14px;font-weight:700;color:inherit}
 .rhint{font-size:13px;color:var(--soft);margin:0 0 10px}
-.rnav{display:grid;grid-template-columns:2fr 1fr;gap:6px;margin-bottom:8px}
+.rnav{display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:6px;margin-bottom:8px}
 .rnav select,.rsopt select{min-height:46px;font-size:16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:inherit;padding:0 10px}
 .rgo{display:flex;gap:6px;margin-bottom:8px}.rgo input{flex:1;min-width:0}.rgo button{flex:none}
 .rsopt{display:flex;align-items:center;gap:8px;margin:-2px 0 8px;font-size:14px;color:var(--soft)}.rsopt select{min-height:40px;font-size:14px}
@@ -476,7 +476,7 @@ i.fe{display:inline-block;width:12px;height:4px;border-radius:2px;background:var
    <div class="rfs"><button type="button" id="rFm" aria-label="글씨 작게">가−</button><button type="button" id="rFp" aria-label="글씨 크게">가+</button></div>
   </div>
   <p class="rhint">번역본을 여러 개 누르면 절마다 나란히 비교해 볼 수 있어요.</p>
-  <div class="rnav"><select id="rBook" aria-label="책"></select><select id="rCh" aria-label="장"></select></div>
+  <div class="rnav"><select id="rBook" aria-label="책"></select><select id="rCh" aria-label="장"></select><select id="rVs" aria-label="절"></select></div>
   <form class="rgo" id="rGo"><input id="rGoIn" placeholder="바로 가기: 요 3:16, 요한복음 3장 16절" autocomplete="off" enterkeyhint="go"><button class="primary">가기</button></form>
   <form class="rgo" id="rSf"><input id="rSq" placeholder="성경에서 찾기: 믿음, 생명의 빵, grace" autocomplete="off" enterkeyhint="search" type="search"><button class="primary">찾기</button></form>
   <div id="rSopt" class="rsopt" hidden><span>찾을 곳</span><select id="rSc" aria-label="찾을 범위"><option value="all">성경 전체</option><option value="ot">구약</option><option value="nt">신약</option><option value="bk">지금 보는 책</option></select></div>
@@ -2240,6 +2240,7 @@ async function rDraw(hv){const body=$('rBody');body.style.setProperty('--rf',RS.
  const multi=RS.tr.length>1;
  body.innerHTML='<h3>'+BKF[RS.b]+' '+RS.c+rUnit(RS.b)+'</h3>'+vs.map(v=>{const r=pre+v;
   return '<div class="rv" data-v="'+v+'" id="rv'+v+'"><span class="n">'+v+'</span>'+RS.tr.map(t=>{const x=maps[t].get(r);return (multi?'<span class="tl">'+RT[t]+'</span>':'')+'<span class="tt '+t+(x?'':' none')+'">'+(x?esc(x):'(이 번역본에는 이 절이 없어요)')+'</span>'}).join(multi?'':' ')+'</div>'}).join('');
+ $('rVs').innerHTML=vs.map(v=>'<option value="'+v+'">'+v+'절</option>').join('');$('rVs').value=hv&&vs.includes(+hv)?hv:vs[0];
  save('bkRead',RS);
  $('rPrev').disabled=RS.b===0&&RS.c===1;$('rNext').disabled=RS.b===65&&RS.c===rChN(65);
  if(hv){const el=$('rv'+hv);if(el){el.classList.add('hit');el.scrollIntoView({block:'start'});setTimeout(()=>el.classList.remove('hit'),1800)}}}
@@ -2267,6 +2268,7 @@ $('rFm').onclick=()=>{RS.f=Math.max(14,RS.f-1);$('rBody').style.setProperty('--r
 $('rFp').onclick=()=>{RS.f=Math.min(26,RS.f+1);$('rBody').style.setProperty('--rf',RS.f+'px');save('bkRead',RS)};
 $('rBook').onchange=()=>{RS.b=+$('rBook').value;RS.c=1;rDraw()};
 $('rCh').onchange=()=>{RS.c=+$('rCh').value;rDraw()};
+$('rVs').onchange=()=>{const el=$('rv'+$('rVs').value);if(!el)return;el.classList.add('hit');el.scrollIntoView({block:'start'});setTimeout(()=>el.classList.remove('hit'),1800)};
 $('rPrev').onclick=()=>{if(RS.c>1)rGoTo(RS.b,RS.c-1);else if(RS.b>0)rGoTo(RS.b-1,rChN(RS.b-1))};
 $('rNext').onclick=()=>{if(RS.c<rChN(RS.b))rGoTo(RS.b,RS.c+1);else if(RS.b<65)rGoTo(RS.b+1,1)};
 $('rGo').onsubmit=async e=>{e.preventDefault();await loadBT('h');const p=rParse($('rGoIn').value);if(!p){toast('예: 요 3:16, 요한복음 3장 16절, 시 23');return}$('rGoIn').blur();$('rRes').innerHTML='';$('rSopt').hidden=true;rGoTo(p.b,p.c,p.v)};
